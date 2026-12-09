@@ -77,6 +77,17 @@ svg text{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;font-f
       <g><rect x="2222" y="604" width="5" height="24" fill="#333"/><rect x="2250" y="604" width="5" height="24" fill="#333"/><ellipse cx="2238" cy="598" rx="30" ry="15" fill="#fff"/><g stroke="#222" stroke-width="4"><path d="M2224 586 v24 M2234 584 v28 M2244 584 v28 M2254 586 v24"/></g><ellipse cx="2272" cy="586" rx="10" ry="7" fill="#fff" stroke="#222" stroke-width="2"/></g>
       <g><rect x="2328" y="488" width="6" height="26" fill="#5a3018"/><rect x="2356" y="488" width="6" height="26" fill="#5a3018"/><ellipse cx="2345" cy="482" rx="32" ry="17" fill="#8b4a2b"/><ellipse cx="2316" cy="470" rx="10" ry="8" fill="#8b4a2b"/><path d="M2312 464 q-26 -30 -8 -50 M2320 464 q14 -34 32 -40" stroke="#ead9b8" stroke-width="7" fill="none" stroke-linecap="round"/></g>
       <text x="2210" y="404" text-anchor="middle" font-size="28" fill="var(--lake)">สวนสัตว์</text>
+      <g transform="translate(5000 0)" aria-hidden="true">
+        <rect x="40" y="200" width="1200" height="1720" rx="40" fill="light-dark(#e3ecd3,#1b3226)"/>
+        <g fill="var(--hill2)" opacity=".5"><circle cx="130" cy="420" r="40"/><circle cx="200" cy="760" r="34"/><circle cx="110" cy="1180" r="38"/><circle cx="470" cy="1180" r="30"/><circle cx="420" cy="650" r="28"/><circle cx="250" cy="1700" r="36"/><circle cx="700" cy="1780" r="30"/></g>
+        <path d="M945 280 C1000 265 1120 280 1170 305 C1190 330 1150 600 1145 700 C1140 900 1140 1050 1150 1150 C1150 1250 1060 1300 1050 1400 C1040 1550 1000 1600 960 1625 C900 1660 860 1680 830 1670 C780 1650 750 1600 752 1530 C760 1420 830 1380 860 1320 C920 1200 920 1170 908 1120 C890 1060 950 900 990 820 C1050 690 1040 480 1010 420 C990 370 950 330 945 280Z" fill="var(--water2)" stroke="var(--water)" stroke-width="5"/>
+        <text x="1050" y="900" text-anchor="middle" font-size="44" fill="var(--lake)">บ่อหงส์</text>
+        <path d="M537 1544 C500 1470 470 1440 430 1410 C330 1330 290 1260 295 1190 C300 1100 340 1030 390 995 C470 940 560 850 600 760 C640 670 640 620 610 560 C580 500 540 450 510 440 C480 440 450 420 420 398 L320 320" fill="none" stroke="#d9c29a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="526" y="1317" width="267" height="108" rx="10" fill="#5b6157"/><text x="660" y="1381" text-anchor="middle" font-size="34" fill="#fff" stroke="none">สถานีสูบน้ำ</text>
+        <path d="M70 1855 C400 1868 800 1848 1215 1850" stroke="#8a9086" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <text x="537" y="1670" text-anchor="middle" font-size="32" fill="#6b4f2a">ทางเข้า ▲</text>
+        <text x="320" y="270" text-anchor="middle" font-size="32" fill="#6b4f2a">ปลายทาง</text>
+      </g>
       <path id="route" fill="none" stroke="var(--path)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
       <path id="walked" fill="none" stroke="var(--sun)" stroke-width="8" stroke-linecap="round"/>
       <g id="pins"></g>
@@ -149,6 +160,14 @@ input[type=text]{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;
 .fbrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));margin-top:10px}
 a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin-top:0}
 a.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sign{margin:10px 0 6px;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:4/3}
+.sign img{display:block;width:100%;height:100%;object-fit:cover}
+.chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:700;color:#fff;margin-right:4px;white-space:nowrap}
+.szL{background:#c2410c}.szM{background:#1d4ed8}.szXL{background:#7e22ce}
+.secret{background:light-dark(#f3f7ee,#132b22);border:1px dashed var(--leaf);border-radius:12px;padding:8px 12px;margin:8px 0}
+.secret summary{font-weight:600;color:var(--leaf);min-height:28px}
+.secret p{margin:6px 0 2px}
+.n{width:auto;min-width:34px;padding:0 6px;border-radius:17px}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}
 </style>
 <main class="list" id="list"></main>
@@ -159,16 +178,18 @@ a.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 const ST=[
 {id:'st1',code:'ST1',name:'ความลับของบึงน้ำ',ep:'บ่อหงส์',stamp:'O',hint:'โอทัสซ่อนตัวอักษรไว้ใต้ผืนทรายที่มีรอยเท้าของเหล่าสปีชีส์หลัก ใกล้ป้ายปิดฐาน',
  sum:'บึงที่ดูเงียบสงบ จริงๆ เป็นบ้านหลายชั้น ตั้งแต่ใบไม้ ริมตลิ่ง จนถึงใต้น้ำ',
- pts:[[330,565],[330,565],[450,600],[580,615],[700,590],[800,530],[845,445],[775,350],[640,305],[1300,430]],
+ map:'st1',
+ pts:[[330,565],[330,565],[450,600],[580,615],[700,590],[800,530],[845,445],[775,350],[640,305],[640,305],[1300,430]],
  stops:[
- {t:'ป้าย START: ความลับของบึงน้ำ',loc:'จุดเริ่มห้อง 1 ริมบ่อหงส์',m:'ฟังโอทัสเล่าเรื่อง แล้วพิสูจน์ว่าบึงที่ดูว่างเปล่า จริงๆ มีชีวิตอยู่เต็มไปหมด',pk:'มองผิวน้ำตอนนี้ เห็นอะไรบ้าง?',tip:'ให้ลูกฟังให้จบก่อน เบาะแสสำคัญมักอยู่ท้ายเรื่อง'},
- {t:'รู้จัก “เมล็ด” กระรอกนักสำรวจ',loc:'ใต้ต้นไม้ ริมทางเดินฝั่งริมน้ำ',m:'แตะฟังเมล็ด เพื่อนนำทางที่จะพาไปทำภารกิจป้ายชมพู',pk:'ถ้าหนูตัวเล็กเท่ากระรอก จะซ่อนตัวตรงไหน?'},
- {t:'รอยกัดบนใบไม้',loc:'ริมทางเดินฝั่งริมน้ำ',m:'หาใบไม้ที่มีรอยกัด สืบว่าใครแอบมากิน แล้วก้มส่องพื้นใต้ใบไม้หาแถวมด',pk:'ใบไม้มีรูแบบนี้ ใครมากินนะ?',look:'หนอน ด้วง มดเดินเป็นแถว',tip:'แตะรูปลำโพงบนป้าย จะได้ยินเสียงแทะใบไม้'},
- {t:'ใครแอบมองเราอยู่?',loc:'ฝั่งซ้ายทางเดิน ในดงต้นไม้',m:'ตามหาตั๊กแตนกิ่งไม้และนักพรางตัวตัวอื่น แล้วเงี่ยหูฟังเสียงนกตีทอง “ตุ๊ก ตุ๊ก”',pk:'ตัวไหนซ่อนเก่งที่สุด?',tip:'ถึงพ่อแม่จะเห็นก่อน ก็อย่าเพิ่งชี้ ให้ลูกหาเองสัก 1–2 นาที'},
- {t:'ใยแมงมุม',loc:'ฝั่งซ้ายทางเดิน ในดงต้นไม้',m:'ดูว่ามีอะไรติดอยู่บนใย และแมงมุมเลือกขึงใยตรงไหน',pk:'ใยแมงมุมเอาไว้ทำอะไร?',safe:'ดูได้ อย่าแตะใยหรือจับแมงมุม'},
- {t:'ริมตลิ่งมีใคร',loc:'ริมบึง',m:'หารอยเท้าบนดินขอบน้ำ ดูรูปร่างและนับนิ้ว แล้วเดาว่าเป็นของใคร',pk:'รอยเท้านี้มีกี่นิ้ว?',safe:'ยืนห่างขอบบึง และจับมือเด็กเล็กไว้'},
- {t:'ในน้ำมีอะไร?',loc:'ริมบึง · จุดรอกตักน้ำ',m:'หมุนรอกตักน้ำขึ้นมา ส่องด้วยแว่นขยาย แล้วเทน้ำคืนลงบึง',pk:'ในน้ำนี้มีใครอยู่บ้าง?',safe:'ดูแล้วปล่อยคืนที่เดิม ห้ามทิ้งขยะลงน้ำ'},
- {t:'ปิดห้อง 1: ตามหาตัวอักษรลับ',loc:'ป้ายปิดฐานที่ 1',m:'ตอบคำถามห้อง 1 ในพาสปอร์ตให้ครบ 2 หน้า ตามหาตัวอักษรที่โอทัสซ่อนไว้ แล้วยื่นพาสปอร์ตให้พี่ที่ใส่หมวกและผ้าพันคอของโครงการตรวจ เพื่อรับตราประจำห้อง',pk:'วันนี้หนูเจอเพื่อนตัวไหนที่ไม่เคยเห็นมาก่อน?',tip:'ยังตอบไม่ครบ ไปห้องอื่นก่อนแล้วกลับมาทำต่อได้'}]},
+ {code:'001',sz:'L',img:'img/st1/001.jpg',t:'ป้าย START: ความลับของบึงน้ำ',loc:'ทางเข้าเส้นทาง ริมบ่อหงส์',m:'ฟังโอทัสเล่าเรื่อง แล้วพิสูจน์ว่าบึงที่ดูว่างเปล่า จริงๆ มีชีวิตอยู่เต็มไปหมด',pk:'มองผิวน้ำตอนนี้ เห็นอะไรบ้าง?',tip:'ให้ลูกฟังให้จบก่อน เบาะแสสำคัญมักอยู่ท้ายเรื่อง',sec:{q:'ภาพนี้ซ่อนบึงไว้ 2 แบบ ลองชี้ให้ครบ',a:'มุมบนเป็นบึงที่มีนกบินและนกเค้านอนในโพรงไม้ ส่วนอีกมุมมีคนงาน รถขุด และท่อที่ปล่อยน้ำเสียสีเขียวลงบึง ภาพกำลังถามว่าเราอยากให้บึงเป็นแบบไหน'}},
+ {code:'002',sz:'M',img:'img/st1/002.jpg',t:'รู้จัก “เมล็ด” กระรอกนักสำรวจ',loc:'ใต้ต้นไม้ ริมทางเดินฝั่งริมน้ำ',m:'แตะฟังเมล็ด เพื่อนนำทางที่จะพาไปทำภารกิจป้ายชมพู',pk:'ถ้าหนูตัวเล็กเท่ากระรอก จะซ่อนตัวตรงไหน?',sec:{q:'เมล็ดแอบอยู่ในพุ่มไม้ ข้างหลังเขามีอะไร?',a:'ด้านหลังเป็นบึงที่มีดอกไม้สีชมพูขึ้นริมน้ำ เมล็ดชอบซ่อนตัวตรงที่มองเห็นบึงได้'}},
+ {code:'003',sz:'M',img:'img/st1/003.jpg',t:'รอยกัดบนใบไม้',loc:'ริมทางเดินฝั่งริมน้ำ',m:'หาใบไม้ที่มีรอยกัด สืบว่าใครแอบมากิน แล้วก้มส่องพื้นใต้ใบไม้หาแถวมด',pk:'ใบไม้มีรูแบบนี้ ใครมากินนะ?',look:'หนอน ด้วง มดเดินเป็นแถว',tip:'แตะรูปลำโพงบนป้าย จะได้ยินเสียงแทะใบไม้',sec:{q:'บนใบไม้สีเหลืองมีเส้นแปลกๆ อยู่ หาเจอไหม?',a:'เส้นขาวคดเคี้ยวบนใบไม้ เหมือนทางเดินของหนอนตัวจิ๋วที่กินเนื้อใบจากข้างใน ลองหาใบไม้จริงที่มีเส้นแบบนี้ดู'}},
+ {code:'004',sz:'M',img:'img/st1/004.jpg',t:'ใครแอบมองเราอยู่?',loc:'ฝั่งซ้ายทางเดิน ในดงต้นไม้',m:'ตามหาตั๊กแตนกิ่งไม้และนักพรางตัวตัวอื่น แล้วเงี่ยหูฟังเสียงนกตีทอง “ตุ๊ก ตุ๊ก”',pk:'ตัวไหนซ่อนเก่งที่สุด?',tip:'ถึงพ่อแม่จะเห็นก่อน ก็อย่าเพิ่งชี้ ให้ลูกหาเองสัก 1–2 นาที',sec:{q:'บนลำต้นมีนักพรางตัวเกาะอยู่ หาเจอไหม?',a:'ตั๊กแตนกิ่งไม้เกาะแนบลำต้น อยู่ทางขวาของปุ่มไม้สีดำ ตัวยาวเรียวจนดูเหมือนกิ่งไม้'}},
+ {code:'005',sz:'M',img:'img/st1/005.jpg',t:'ใยแมงมุม',loc:'ฝั่งซ้ายทางเดิน ในดงต้นไม้',m:'ดูว่ามีอะไรติดอยู่บนใย และแมงมุมเลือกขึงใยตรงไหน',pk:'ใยแมงมุมเอาไว้ทำอะไร?',safe:'ดูได้ อย่าแตะใยหรือจับแมงมุม',sec:{q:'บนใยมีใครติดอยู่บ้าง? แล้วเจ้าของใยอยู่ไหน?',a:'มีผีเสื้อกลางคืนติดอยู่ 1 ตัว และแมลงตัวเล็กอีกหลายตัว ส่วนแมงมุมไม่อยู่ในภาพ ชวนลูกเดาว่าแมงมุมไปแอบอยู่ตรงไหน'}},
+ {code:'006',sz:'M',img:'img/st1/006.jpg',t:'ริมตลิ่งมีใคร',loc:'ริมบึง',m:'หารอยเท้าบนดินขอบน้ำ ดูรูปร่างและนับนิ้ว แล้วเดาว่าเป็นของใคร',pk:'รอยเท้านี้มีกี่นิ้ว?',safe:'ยืนห่างขอบบึง และจับมือเด็กเล็กไว้',sec:{q:'ในแว่นขยายมีรอยอะไรอยู่บนโคลน?',a:'มีรอยเท้าหลายรอยบนโคลนริมน้ำ ลองนับนิ้วของรอยในภาพ แล้วเทียบกับรอยจริงที่ริมตลิ่ง'}},
+ {code:'007',sz:'M',img:'img/st1/007.jpg',t:'ในน้ำมีอะไร?',loc:'ริมบึง · จุดรอกตักน้ำ',m:'หมุนรอกตักน้ำขึ้นมา ส่องด้วยแว่นขยาย แล้วเทน้ำคืนลงบึง',pk:'ในน้ำนี้มีใครอยู่บ้าง?',safe:'ดูแล้วปล่อยคืนที่เดิม ห้ามทิ้งขยะลงน้ำ',sec:{q:'ภาพนี้มีบ้าน 3 แบบของน้ำ ชี้ให้ครบ',a:'ภูเขาไกลๆ คือป่าเนินเขา ต้นเขียวริมบึงคือป่าพื้นราบ และพืชที่ขึ้นชิดน้ำคือพื้นที่ชุ่มน้ำ ทั้งสามช่วยให้บึงนี้มีน้ำ'}},
+ {code:'008',sz:'L',img:'img/st1/008.jpg',hunt:true,t:'ปิดห้อง 1: ตามหาตัวอักษรลับ',loc:'ป้ายปิดฐานที่ 1 · ปลายเส้นทาง',m:'ตอบคำถามห้อง 1 ในพาสปอร์ตให้ครบ 2 หน้า ตามหาตัวอักษรที่โอทัสซ่อนไว้ แล้วยื่นพาสปอร์ตให้พี่ที่ใส่หมวกและผ้าพันคอของโครงการตรวจ เพื่อรับตราประจำห้อง',pk:'วันนี้หนูเจอเพื่อนตัวไหนที่ไม่เคยเห็นมาก่อน?',tip:'ยังตอบไม่ครบ ไปห้องอื่นก่อนแล้วกลับมาทำต่อได้',sec:{q:'โอทัสไม่ได้มาคนเดียว และบนโต๊ะมีของนักสำรวจวางอยู่ หาให้ครบ',a:'มีหลานนกเค้า 2 ตัวเกาะกิ่งไม้ข้างโอทัส บนโต๊ะมีเข็มทิศ กล้องถ่ายรูป สมุดบันทึก และหินรูปหัวใจ ส่วนในบึงมีหงส์ว่ายน้ำอยู่หลายตัว ลองนับดู'}},
+ {code:'009',sz:'XL',t:'ป้ายนกแห่งบ่อหงส์',loc:'ป้ายนกขนาดใหญ่ ฝั่งซ้ายทางเดิน ใกล้ปลายเส้นทาง',m:'ดูภาพนกบนป้าย แล้วมองหานกตัวจริงรอบบึง',pk:'นกตัวไหนบนป้ายที่หนูเห็นตัวจริงวันนี้?',tip:'ยืนนิ่งๆ แล้วฟังเสียงนกด้วยกัน นกมักได้ยินก่อนได้เห็น'}]},
 {id:'st2',code:'ST2',name:'โลกใบเล็กที่ถูกมองข้าม',ep:'ชิมชา สวนดอกไม้',stamp:'E',hint:'ตัวอักษรซ่อนอยู่ในสวนดอกไม้ ใกล้ป้ายปิดฐาน ลองมองตามกอดอกไม้รอบๆ',
  sum:'สัตว์ตัวเล็กทำให้ดอกไม้กลายเป็นผล เมล็ด และอาหารของเรา แต่หายไปได้ง่ายถ้าไม่มีใครดูแล',
  pts:[[1300,430],[1300,430],[1380,520],[1490,600],[1610,560],[1660,460],[1550,405],[1960,430]],
@@ -178,7 +199,7 @@ const ST=[
  {t:'ผีเสื้อ กับตัวปลอมตัวต่อ',loc:'แปลงดอกไม้',m:'หาผีเสื้อที่กำลังดูดน้ำหวาน และหาตัวที่หน้าตาเหมือนตัวต่อแต่ไม่ใช่ (มอธลายแตน)',pk:'ผีเสื้อกินน้ำหวานด้วยอะไร?',tip:'ถ้าทำ ST1 มาแล้ว ชวนเทียบกับนักพรางตัว ตัวหนึ่งซ่อน อีกตัวแกล้งเป็นตัวอื่น'},
  {t:'ตั๊กแตน และกิ้งก่าหัวสีฟ้า',loc:'พงหญ้าริมแปลง',m:'หาตั๊กแตนในพงหญ้า แล้วมองหาผู้ล่าที่กินมัน',pk:'ตั๊กแตนซ่อนตัวอยู่ตรงไหน?',look:'กิ้งก่าตัวผู้หัวสีฟ้าสด'},
  {t:'หอยทาก และแสงดาว',loc:'ใต้ใบไม้ชื้นและพุ่มไม้',m:'หาหอยทากใต้ใบไม้ แล้วฟังเรื่องของแสงดาว หิ่งห้อยที่ซ่อนตัวตอนกลางวัน',pk:'หอยทากเดินช้า แต่ช่วยทำปุ๋ยได้ยังไง?',safe:'ดูหอยทากแล้ววางคืนที่เดิม'},
- {t:'ปิดห้อง 2: ตามหาตัวอักษรลับ',loc:'ป้ายปิดฐานที่ 2',m:'ตอบคำถามห้อง 2 ในพาสปอร์ตให้ครบ 2 หน้า ตามหาตัวอักษรที่ซ่อนอยู่ แล้วให้พี่ประจำห้องตรวจ เพื่อรับตราประจำห้อง',pk:'ถ้าหนูเป็นแมลงหนึ่งตัวในสวนนี้ อยากเป็นตัวไหน?'}]},
+ {hunt:true,t:'ปิดห้อง 2: ตามหาตัวอักษรลับ',loc:'ป้ายปิดฐานที่ 2',m:'ตอบคำถามห้อง 2 ในพาสปอร์ตให้ครบ 2 หน้า ตามหาตัวอักษรที่ซ่อนอยู่ แล้วให้พี่ประจำห้องตรวจ เพื่อรับตราประจำห้อง',pk:'ถ้าหนูเป็นแมลงหนึ่งตัวในสวนนี้ อยากเป็นตัวไหน?'}]},
 {id:'st3',code:'ST3',name:'โลกห่างไกลในบ้านเรา',ep:'สวนสัตว์',stamp:'C',hint:'ตัวอักษรซ่อนอยู่ใกล้ป้ายปิดฐานที่สวนสัตว์ ลองมองตามรั้วและป้ายรอบๆ',
  sum:'ร่างกายของสัตว์บอกว่ามันมาจากถิ่นแบบไหน และทุกชีวิตเชื่อมกันผ่านอาหารและดิน',
  pts:[[1960,430],[1960,430],[2050,600],[2190,665],[2345,580],[2260,420],[2260,420]],
@@ -187,7 +208,7 @@ const ST=[
  {t:'ยีราฟ',loc:'คอกยีราฟ',m:'ดูยีราฟกินใบไม้ และสังเกตลายบนตัว',pk:'ทำไมยีราฟคอยาว?',look:'ลายบนตัวที่ไม่ซ้ำกับตัวอื่นเลย'},
  {t:'ม้าลาย',loc:'คอกม้าลาย',m:'เทียบลายของม้าลายสองตัวว่าเหมือนกันไหม',pk:'ลายม้าลายแต่ละตัวเหมือนกันไหม?'},
  {t:'วัววาตูซี กับเขาวงกตกระเพาะ',loc:'คอกวัววาตูซี',m:'ดูเขาใหญ่ของวัว แล้วเล่นเขาวงกตกระเพาะ 4 ห้องในพาสปอร์ต',pk:'เขาวัวตัวนี้ยาวกว่าแขนหนูไหม?',tip:'มูลวัวกลายเป็นปุ๋ยให้ดอกไม้ที่ ST2 ได้ ชวนลูกต่อเรื่องให้ครบวง',safe:'ห้ามให้อาหารสัตว์เอง และห้ามยื่นมือเข้าคอก'},
- {t:'ปิดห้อง 3: ตามหาตัวอักษรลับ',loc:'ป้ายปิดฐานที่ 3',m:'ตอบคำถามห้อง 3 ในพาสปอร์ตให้ครบ 2 หน้า ตามหาตัวอักษรที่ซ่อนอยู่ แล้วให้พี่ประจำห้องตรวจ เพื่อรับตราประจำห้อง',pk:'สัตว์ตัวไหนที่หนูอยากไปเยี่ยมบ้านจริงของมันที่สุด?',tip:'ถ้าได้ตัวอักษรครบ 3 ห้องแล้ว ยื่นพาสปอร์ตให้พี่คนเดียวกันตรวจอีกครั้ง เพื่อรับตัวอักษรตัวสุดท้าย'}]}];
+ {hunt:true,t:'ปิดห้อง 3: ตามหาตัวอักษรลับ',loc:'ป้ายปิดฐานที่ 3',m:'ตอบคำถามห้อง 3 ในพาสปอร์ตให้ครบ 2 หน้า ตามหาตัวอักษรที่ซ่อนอยู่ แล้วให้พี่ประจำห้องตรวจ เพื่อรับตราประจำห้อง',pk:'สัตว์ตัวไหนที่หนูอยากไปเยี่ยมบ้านจริงของมันที่สุด?',tip:'ถ้าได้ตัวอักษรครบ 3 ห้องแล้ว ยื่นพาสปอร์ตให้พี่คนเดียวกันตรวจอีกครั้ง เพื่อรับตัวอักษรตัวสุดท้าย'}]}];
 
 const KEY='ll-v1';let S={name:'',done:{st1:[],st2:[],st3:[]},letters:{},v:2};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.done)S={name:r.name||'',done:Object.assign({st1:[],st2:[],st3:[]},r.done),letters:r.letters||{},v:r.v};
@@ -206,7 +227,12 @@ function renderHunt(st){const slot=document.getElementById('huntslot');if(!slot)
  if(S.letters[st.id]){slot.innerHTML=`<p class="lbl">ภารกิจตามหาตัวอักษร</p><p class="found">พบตัวอักษร <b>${st.stamp}</b> แล้ว</p>`;return}
  slot.innerHTML=`<p class="lbl">ภารกิจตามหาตัวอักษร</p><p>${st.hint}</p><p class="tip">เจอแล้ว ให้ลูกแตะตัวอักษรที่เห็น</p><div class="padslot"></div>`;pad(slot.querySelector('.padslot'),st.stamp,st.id,()=>{renderHunt(st);paintSt(st)})}
 
-const W0=2400,H0=550,Y0=150,NS='http://www.w3.org/2000/svg';
+const W0=2400,H0=550,Y0=150,NS='http://www.w3.org/2000/svg',PARK=[0,150,2400,550];
+const SZC={L:'#c2410c',M:'#1d4ed8',XL:'#7e22ce'};
+/* ST1 sign map, traced from DraftMap-St1 (image px), drawn at x+OX */
+const M1={ox:5000,entry:[537,1544],end:[320,320],
+ trail:'M537 1544 C500 1470 470 1440 430 1410 C330 1330 290 1260 295 1190 C300 1100 340 1030 390 995 C470 940 560 850 600 760 C640 670 640 620 610 560 C580 500 540 450 510 440 C480 440 450 420 420 398 L320 320',
+ pins:{'001':[370,1594],'002':[648,1267],'003':[715,959],'004':[155,997],'005':[865,703],'006':[181,1430],'007':[750,505],'008':[644,304],'009':[303,531]}};
 const svg=document.getElementById('map'),route=document.getElementById('route'),walked=document.getElementById('walked'),tok=document.getElementById('tok'),fig=document.getElementById('fig'),here=document.getElementById('here'),list=document.getElementById('list'),pins=document.getElementById('pins'),hubpins=document.getElementById('hubpins'),sub=document.getElementById('sub'),prog=document.getElementById('prog');
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 const add=(g,tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e};
@@ -223,7 +249,7 @@ ST.forEach((st,k)=>{const g=add(hubpins,'g',{transform:`translate(${HUB[k][0]} $
  g.innerHTML=`<circle r="40" fill="var(--lake)" stroke="#fff" stroke-width="6"/><text y="10" text-anchor="middle" font-size="28" fill="#fff" stroke="none">${st.code}</text>`;
  g.addEventListener('click',()=>go(st.id));g.addEventListener('keydown',e=>{if(e.key=='Enter')go(st.id)})});
 
-let view='hub',cur=0,target=0,camX=450,raf=0,L=[0],TOT=1,cards=[],hubT=0;
+let view='hub',cur=0,target=0,camX=450,camY=425,BOX=null,TS=1,raf=0,L=[0],TOT=1,cards=[],hubT=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setPath(P){const seg=i=>{const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];return `C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`};
  let d=`M${P[0][0]} ${P[0][1]}`;L=[0];const tmp=add(svg,'path',{});
@@ -263,10 +289,15 @@ function renderHub(){const st=ST.map(x=>({x,c:cnt(x),f:full(x)}));const got=['st
  pins.innerHTML='';hubpins.style.display='';tok.style.display='none';route.removeAttribute('d');walked.removeAttribute('d');here.textContent='แตะ ST บนแผนที่ หรือเลือกภารกิจด้านล่าง';
  ST.forEach((x,k)=>hubpins.children[k].firstChild.setAttribute('fill',full(x)?'var(--leaf)':'var(--lake)'))}
 
+function setTrail(st){const OX=M1.ox;
+ const dd=M1.trail.replace(/-?[\d.]+(\s+)-?[\d.]+/g,(m)=>{const [x,y]=m.trim().split(/\s+/);return (+x+OX)+' '+y});
+ route.setAttribute('d',dd);walked.setAttribute('d',dd);TOT=route.getTotalLength();walked.style.strokeDasharray=TOT;
+ const near=(px,py)=>{let best=0,bd=1e18;for(let l=0;l<=TOT;l+=4){const q=route.getPointAtLength(l),e=(q.x-px)**2+(q.y-py)**2;if(e<bd){bd=e;best=l}}return best};
+ L=[near(M1.entry[0]+OX,M1.entry[1])];st.stops.forEach(o=>{const p=M1.pins[o.code];L.push(p?near(p[0]+OX,p[1]):L[L.length-1])});L.push(near(M1.end[0]+OX,M1.end[1]))}
 function renderSt(st){const n=st.stops.length,nx=nextSt(st.id);
  let h=`<button class="back" type="button" id="back">← ภารกิจทั้งหมด</button>
  <section class="card dark" data-s="0"><h2>${st.code} ${st.name}</h2><p class="loc">${st.ep} · ${n} จุด · ตัวอักษรลับ ${S.letters[st.id]?st.stamp:'?'}</p><p>${st.sum}</p><p class="tip">ไถลงทีละจุด กด “เสร็จจุดนี้” แล้วหน้าจะพาไปจุดถัดไปเอง</p></section>`;
- h+=st.stops.map((o,i)=>`<section class="card" data-s="${i+1}"><h3><span class="n">${i+1}</span>${o.t}</h3><p class="loc">${o.loc}</p><p><span class="lbl">ภารกิจของลูก:</span> ${o.m}</p>${talk(o)}${o.look?`<p><span class="lbl">ให้ลูกมองหา:</span> ${o.look}</p>`:''}${o.safe?`<p class="safe"><span class="lbl">ระวัง:</span> ${o.safe}</p>`:''}${o.tip?`<p class="tip">${o.tip}</p>`:''}${i==n-1?'<div id="huntslot"></div>':''}<button class="btn ok" type="button">เสร็จจุดนี้</button></section>`).join('');
+ h+=st.stops.map((o,i)=>`<section class="card" data-s="${i+1}"><h3><span class="n">${o.code||i+1}</span>${o.t}</h3><p class="loc">${o.code?`<span class="chip sz${o.sz}">ป้าย ${o.code} · ${o.sz}</span> `:''}${o.loc}</p>${o.img?`<figure class="sign"><img src="${o.img}" alt="ภาพบนป้าย ${o.code}: ${o.t}" loading="lazy" decoding="async"></figure>`:''}${o.sec?`<details class="secret"><summary>ความลับในภาพ: ${o.sec.q}</summary><p>${o.sec.a}</p></details>`:''}<p><span class="lbl">ภารกิจของลูก:</span> ${o.m}</p>${talk(o)}${o.look?`<p><span class="lbl">ให้ลูกมองหา:</span> ${o.look}</p>`:''}${o.safe?`<p class="safe"><span class="lbl">ระวัง:</span> ${o.safe}</p>`:''}${o.tip?`<p class="tip">${o.tip}</p>`:''}${o.hunt?'<div id="huntslot"></div>':''}<button class="btn ok" type="button">เสร็จจุดนี้</button></section>`).join('');
  const lastP=st.pts.length-1;
  if(st.id=='st3'||!nx)h+=`<section class="card green" data-s="${lastP}" id="fin"></section>`;
  else h+=`<section class="card move" data-s="${lastP}" id="fin"></section>`;
@@ -276,8 +307,10 @@ function renderSt(st){const n=st.stops.length,nx=nextSt(st.id);
  cards=[...list.querySelectorAll('[data-s]')];
  cards.forEach(c=>{const b=c.querySelector('.ok');if(!b)return;b.addEventListener('click',()=>{const k=+c.dataset.s,d=S.done[st.id];S.done[st.id]=d.includes(k)?d.filter(x=>x!=k):[...d,k];save();paintSt(st);
   if(S.done[st.id].includes(k)){const nc=cards[cards.indexOf(c)+1];if(nc)nc.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}})});
- setPath(st.pts);
- pins.innerHTML='';st.stops.forEach((o,i)=>{const p=st.pts[i+1],g=add(pins,'g',{transform:`translate(${p[0]} ${p[1]})`});g.dataset.i=i+1;g.innerHTML=`<circle r="19" fill="var(--lake)" stroke="#fff" stroke-width="4"/><text y="7" text-anchor="middle" font-size="20" fill="#fff" stroke="none">${i+1}</text>`});
+ pins.innerHTML='';
+ if(st.map=='st1'){setTrail(st);st.stops.forEach((o,i)=>{const p=M1.pins[o.code];if(!p)return;const g=add(pins,'g',{transform:`translate(${M1.ox+p[0]} ${p[1]})`,class:'pill'});g.dataset.i=i+1;const w=o.sz=='XL'?200:170;g.innerHTML=`<rect x="${-w/2}" y="-40" width="${w}" height="80" rx="40" fill="#fff" stroke="${SZC[o.sz]}" stroke-width="6"/><circle cx="${-w/2+40}" r="32" fill="${SZC[o.sz]}"/><text x="${-w/2+40}" y="12" text-anchor="middle" font-size="${o.sz=='XL'?26:32}" fill="#fff" stroke="none">${o.sz}</text><text x="${-w/2+84}" y="15" font-size="42" fill="${SZC[o.sz]}" stroke="none">${o.code}</text>`})}
+ else{setPath(st.pts);st.stops.forEach((o,i)=>{const p=st.pts[i+1],g=add(pins,'g',{transform:`translate(${p[0]} ${p[1]})`});g.dataset.i=i+1;g.innerHTML=`<circle r="19" fill="var(--lake)" stroke="#fff" stroke-width="4"/><text y="7" text-anchor="middle" font-size="20" fill="#fff" stroke="none">${i+1}</text>`})}
+ BOX=st.map=='st1'?[M1.ox+40,200,1200,1720]:PARK;TS=st.map=='st1'?2.6:1;{const k=st.map=='st1';route.setAttribute('stroke-width',k?14:6);route.setAttribute('stroke-dasharray',k?'4 28':'2 12');walked.setAttribute('stroke-width',k?20:8)}
  hubpins.style.display='none';tok.style.display='';renderHunt(st);paintSt(st)}
 
 function paintSt(st){const n=st.stops.length,c=cnt(st),f=full(st),nx=nextSt(st.id);
@@ -294,24 +327,26 @@ function measure(){if(view=='hub'||!cards.length)return;const st=ST.find(x=>x.id
  let i=0;for(let k=0;k<cards.length;k++){if(cards[k].getBoundingClientRect().top<=y)i=k}
  const a=cards[i],b=cards[i+1];let f=0;if(b){const ta=a.getBoundingClientRect().top,tb=b.getBoundingClientRect().top;f=Math.min(1,Math.max(0,(y-ta)/(tb-ta||1)))}
  const si=+a.dataset.s,sj=b?+b.dataset.s:si;target=L[si]+(L[sj]-L[si])*f;const lab=f>.5&&b?sj:si;
- here.innerHTML='';here.append('ตอนนี้: ');const bb=document.createElement('b');bb.textContent=lab==0?st.code+' จุดเริ่ม':lab>st.stops.length?(st.id=='st3'?'จบภารกิจ':'ไปต่อ'):lab+'. '+st.stops[lab-1].t;here.append(bb);
- pins.querySelectorAll('g').forEach(g=>g.firstChild.setAttribute('fill',+g.dataset.i==lab?'var(--sun)':g.dataset.d?'var(--leaf)':'var(--lake)'));
+ here.innerHTML='';here.append('ตอนนี้: ');const bb=document.createElement('b');bb.textContent=lab==0?st.code+' จุดเริ่ม':lab>st.stops.length?(st.id=='st3'?'จบภารกิจ':'ไปต่อ'):(st.stops[lab-1].code||lab)+' · '+st.stops[lab-1].t;here.append(bb);
+ pins.querySelectorAll('g').forEach(g=>{const on=+g.dataset.i==lab;if(g.classList.contains('pill')){g.firstChild.setAttribute('fill',on?'#f2b705':g.dataset.d?'#d9f2da':'#fff');g.style.transform='';}else g.firstChild.setAttribute('fill',on?'var(--sun)':g.dataset.d?'var(--leaf)':'var(--lake)')});
  if(!raf)raf=requestAnimationFrame(tick)}
-function camW(){return Math.min(W0,H0*fig.clientWidth/Math.max(fig.clientHeight,1))}
-function tick(t){raf=0;const w=camW();
- if(view=='hub'){const want=reduce?w/2:w/2+(W0-w)*(.5-.5*Math.cos((t||0)/9000));camX=want;svg.setAttribute('viewBox',`${camX-w/2} ${Y0} ${w} ${H0}`);if(!reduce)raf=requestAnimationFrame(tick);return}
- cur+=reduce?target-cur:(target-cur)*.18;const pt=walked.getPointAtLength(Math.max(0,Math.min(TOT,cur)));tok.setAttribute('transform',`translate(${pt.x} ${pt.y})`);walked.style.strokeDashoffset=TOT-cur;
- const want=Math.max(w/2,Math.min(W0-w/2,pt.x));camX+=reduce?want-camX:(want-camX)*.15;svg.setAttribute('viewBox',`${camX-w/2} ${Y0} ${w} ${H0}`);
- if(Math.abs(target-cur)>.5||Math.abs(want-camX)>.5)raf=requestAnimationFrame(tick)}
+function cam(box,px,py){const a=fig.clientWidth/Math.max(fig.clientHeight,1);let w=box[2],h=w/a;if(h>box[3]){h=box[3];w=h*a}
+ const cl=(v,lo,len,sz)=>sz>=len?lo+len/2:Math.max(lo+sz/2,Math.min(lo+len-sz/2,v));return [cl(px,box[0],box[2],w),cl(py,box[1],box[3],h),w,h]}
+function setVB(cx,cy,w,h){svg.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`)}
+function tick(t){raf=0;
+ if(view=='hub'){const c0=cam(PARK,0,0),w=c0[2];const x=reduce?w/2:w/2+(W0-w)*(.5-.5*Math.cos((t||0)/9000));const c=cam(PARK,x,0);setVB(c[0],c[1],c[2],c[3]);if(!reduce)raf=requestAnimationFrame(tick);return}
+ cur+=reduce?target-cur:(target-cur)*.18;const pt=walked.getPointAtLength(Math.max(0,Math.min(TOT,cur)));tok.setAttribute('transform',`translate(${pt.x} ${pt.y}) scale(${TS})`);walked.style.strokeDashoffset=TOT-cur;
+ const c=cam(BOX,pt.x,pt.y);camX+=reduce?c[0]-camX:(c[0]-camX)*.15;camY+=reduce?c[1]-camY:(c[1]-camY)*.15;setVB(camX,camY,c[2],c[3]);
+ if(Math.abs(target-cur)>.5||Math.abs(c[0]-camX)>.5||Math.abs(c[1]-camY)>.5)raf=requestAnimationFrame(tick)}
 
 function go(id){if(location.hash.slice(1)==id)route_();else location.hash=id}
 function route_(){cancelAnimationFrame(raf);raf=0;const h=location.hash.slice(1);const st=ST.find(x=>x.id==h);
  if(!S.name){view='hub';cards=[];renderGate();pins.innerHTML='';hubpins.style.display='';tok.style.display='none';route.removeAttribute('d');walked.removeAttribute('d');here.textContent='ลงชื่อเล่นก่อนเริ่มภารกิจ';raf=requestAnimationFrame(tick);return}
- if(!st){view='hub';cards=[];renderHub();scrollTo(0,0);raf=requestAnimationFrame(tick);return}
+ if(!st){view='hub';cards=[];BOX=PARK;TS=1;renderHub();scrollTo(0,0);raf=requestAnimationFrame(tick);return}
  view=st.id;renderSt(st);
  const first=st.stops.findIndex((_,i)=>!S.done[st.id].includes(i+1));const c=cnt(st);
  if(c&&first>0){cards[first+1].scrollIntoView({block:'start'})}else scrollTo(0,0);
- measure();cur=target;camX=Math.max(camW()/2,Math.min(W0-camW()/2,walked.getPointAtLength(Math.max(0,cur)).x));measure()}
+ measure();cur=target;{const pt=walked.getPointAtLength(Math.max(0,cur)),c=cam(BOX,pt.x,pt.y);camX=c[0];camY=c[1]}measure()}
 addEventListener('hashchange',route_);
 addEventListener('scroll',measure,{passive:true});
 const ro=new ResizeObserver(()=>{measure();if(!raf)raf=requestAnimationFrame(tick)});ro.observe(fig);
@@ -320,7 +355,7 @@ route_();
 </script>
 <script>
 /* auto-update: if a newer version is deployed, reload once past the browser cache */
-{const BUILD='202612090708';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+{const BUILD='202612090726';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>
