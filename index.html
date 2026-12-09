@@ -318,5 +318,9 @@ const ro=new ResizeObserver(()=>{measure();if(!raf)raf=requestAnimationFrame(tic
 route_();
 }
 </script>
+<script>
+/* auto-update: if a newer version is deployed, reload once past the browser cache */
+{const BUILD='202612090708';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+</script>
 </body>
 </html>
