@@ -69,10 +69,11 @@ svg text{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;font-f
       <g id="teas"></g>
       <g id="flowers"></g>
       <rect x="70" y="520" width="70" height="44" rx="6" fill="#d9c7a3"/><path d="M62 524 L105 496 L148 524Z" fill="#b5523b"/>
-      <text x="105" y="600" text-anchor="middle" font-size="24" fill="var(--lake)">หน้าไร่</text>
+      
+      <path id="tour" d="M105 560 C250 690 640 700 850 560 C960 480 980 380 1100 370 C1260 360 1320 470 1450 480 C1590 490 1680 370 1820 370 C1940 370 1990 460 2010 520" fill="none" stroke="#d9c29a" stroke-width="22" stroke-linecap="round"/><path d="M105 560 C250 690 640 700 850 560 C960 480 980 380 1100 370 C1260 360 1320 470 1450 480 C1590 490 1680 370 1820 370 C1940 370 1990 460 2010 520" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 14" opacity=".7"/>
       <g id="trams"></g>
       <text x="1450" y="318" text-anchor="middle" font-size="28" fill="var(--leaf)">ชิมชา สวนดอกไม้</text>
-      <g stroke="#8a6a3d" stroke-width="4" fill="none" opacity=".8"><rect x="2030" y="440" width="150" height="130" rx="8"/><rect x="2190" y="560" width="110" height="80" rx="8"/><rect x="2300" y="420" width="90" height="110" rx="8"/></g>
+      <g><g fill="#eadfbf" stroke="#8a6a3d" stroke-width="3"><rect x="2020" y="430" width="170" height="150" rx="10"/><rect x="2180" y="548" width="132" height="100" rx="10"/><rect x="2292" y="410" width="104" height="130" rx="10"/></g><g fill="none" stroke="#6b4f2a" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 22"><rect x="2020" y="430" width="170" height="150" rx="10"/><rect x="2180" y="548" width="132" height="100" rx="10"/><rect x="2292" y="410" width="104" height="130" rx="10"/></g></g>
       <g><g fill="#7a5a2a"><rect x="2088" y="528" width="6" height="34"/><rect x="2124" y="528" width="6" height="34"/></g><ellipse cx="2108" cy="522" rx="34" ry="18" fill="#e0a84a"/><path d="M2122 512 L2150 444 L2160 448 L2136 516Z" fill="#e0a84a"/><ellipse cx="2160" cy="442" rx="14" ry="8" fill="#e0a84a"/><g fill="#9c5f22"><circle cx="2098" cy="518" r="5"/><circle cx="2116" cy="526" r="4"/><circle cx="2140" cy="486" r="4"/><circle cx="2084" cy="526" r="3"/></g></g>
       <g><rect x="2222" y="604" width="5" height="24" fill="#333"/><rect x="2250" y="604" width="5" height="24" fill="#333"/><ellipse cx="2238" cy="598" rx="30" ry="15" fill="#fff"/><g stroke="#222" stroke-width="4"><path d="M2224 586 v24 M2234 584 v28 M2244 584 v28 M2254 586 v24"/></g><ellipse cx="2272" cy="586" rx="10" ry="7" fill="#fff" stroke="#222" stroke-width="2"/></g>
       <g><rect x="2328" y="488" width="6" height="26" fill="#5a3018"/><rect x="2356" y="488" width="6" height="26" fill="#5a3018"/><ellipse cx="2345" cy="482" rx="32" ry="17" fill="#8b4a2b"/><ellipse cx="2316" cy="470" rx="10" ry="8" fill="#8b4a2b"/><path d="M2312 464 q-26 -30 -8 -50 M2320 464 q14 -34 32 -40" stroke="#ead9b8" stroke-width="7" fill="none" stroke-linecap="round"/></g>
@@ -115,6 +116,8 @@ svg text{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;font-f
       </g>
       <path id="route" fill="none" stroke="var(--path)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
       <path id="walked" fill="none" stroke="var(--sun)" stroke-width="8" stroke-linecap="round"/>
+      <g id="tractor" aria-hidden="true"><g id="trk"><rect x="-58" y="-30" width="50" height="26" rx="5" fill="#f2b705" stroke="#6b4f2a" stroke-width="3"/><path d="M-56 -30 h46 l-6 -12 h-34z" fill="#c2410c"/><circle cx="-48" cy="0" r="9" fill="#333"/><circle cx="-18" cy="0" r="9" fill="#333"/><rect x="-8" y="-16" width="6" height="6" fill="#6b4f2a"/><rect x="0" y="-34" width="40" height="26" rx="6" fill="#c2410c"/><rect x="18" y="-52" width="20" height="20" rx="3" fill="#8fd3e0" stroke="#7a2e14" stroke-width="3"/><rect x="2" y="-48" width="5" height="16" fill="#333"/><circle cx="30" cy="-2" r="16" fill="#333"/><circle cx="30" cy="-2" r="7" fill="#f2b705"/><circle cx="4" cy="2" r="9" fill="#333"/><circle cx="4" cy="2" r="4" fill="#f2b705"/></g></g>
+      <g transform="translate(105 430)" aria-label="หน้าไร่ จุดเริ่มต้น"><circle r="40" fill="#c2410c" stroke="#fff" stroke-width="6"/><text y="8" text-anchor="middle" font-size="22" fill="#fff" stroke="none">หน้าไร่</text></g>
       <g id="pins"></g>
       <g id="hubpins"></g>
       <g id="tok"><circle r="20" fill="#122326" opacity=".25" cy="6"/><circle r="18" fill="var(--sun)" stroke="#fff" stroke-width="4"/><circle r="7" cx="-2" cy="-2" fill="none" stroke="#122326" stroke-width="3"/><path d="M3 3 l6 6" stroke="#122326" stroke-width="3" stroke-linecap="round"/></g>
@@ -408,8 +411,10 @@ function measure(){if(view=='hub'||!cards.length)return;const st=ST.find(x=>x.id
 function cam(box,px,py){const a=fig.clientWidth/Math.max(fig.clientHeight,1);let w=box[2],h=w/a;if(h>box[3]){h=box[3];w=h*a}if(box[4]&&h>box[4]){h=box[4];w=h*a}
  const cl=(v,lo,len,sz)=>sz>=len?lo+len/2:Math.max(lo+sz/2,Math.min(lo+len-sz/2,v));return [cl(px,box[0],box[2],w),cl(py,box[1],box[3],h),w,h]}
 function setVB(cx,cy,w,h){svg.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`)}
+const tourP=document.getElementById('tour'),trk=document.getElementById('trk');let tourL=0;
+function moveTractor(t){if(!tourL)tourL=tourP.getTotalLength();const T=42000,ph=reduce?0:(t%T)/T,f=ph<.5?ph*2:2-ph*2,l=f*tourL,a=tourP.getPointAtLength(l),b=tourP.getPointAtLength(Math.min(tourL,l+(ph<.5?4:-4)));const dir=b.x>=a.x?1:-1;trk.setAttribute('transform',`translate(${a.x} ${a.y}) scale(${dir} 1)`)}
 function tick(t){raf=0;
- if(view=='hub'){const c0=cam(PARK,0,0),w=c0[2];const x=reduce?w/2:w/2+(W0-w)*(.5-.5*Math.cos((t||0)/9000));const c=cam(PARK,x,0);setVB(c[0],c[1],c[2],c[3]);if(!reduce)raf=requestAnimationFrame(tick);return}
+ if(view=='hub'){moveTractor(t||0);const c0=cam(PARK,0,0),w=c0[2];const x=reduce?w/2:w/2+(W0-w)*(.5-.5*Math.cos((t||0)/9000));const c=cam(PARK,x,0);setVB(c[0],c[1],c[2],c[3]);if(!reduce)raf=requestAnimationFrame(tick);return}
  cur+=reduce?target-cur:(target-cur)*.18;const pt=walked.getPointAtLength(Math.max(0,Math.min(TOT,cur)));tok.setAttribute('transform',`translate(${pt.x} ${pt.y}) scale(${TS})`);walked.style.strokeDashoffset=TOT-cur;
  const c=cam(BOX,pt.x,pt.y);camX+=reduce?c[0]-camX:(c[0]-camX)*.15;camY+=reduce?c[1]-camY:(c[1]-camY)*.15;setVB(camX,camY,c[2],c[3]);
  if(Math.abs(target-cur)>.5||Math.abs(c[0]-camX)>.5||Math.abs(c[1]-camY)>.5)raf=requestAnimationFrame(tick)}
@@ -430,7 +435,7 @@ route_();
 </script>
 <script>
 /* auto-update: if a newer version is deployed, reload once past the browser cache */
-{const BUILD='202612090830';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+{const BUILD='202612090900';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>
