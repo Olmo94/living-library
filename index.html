@@ -338,11 +338,11 @@ function renderGate(){list.innerHTML=`<section class="card dark"><h2>ยิน�
 
 function renderHub(){const st=ST.map(x=>({x,c:cnt(x),f:full(x)}));const got=['st1','st2','st3','m'].filter(k=>S.letters[k]).length;
  let h=`<section class="card dark"><h2></h2><p class="loc">ห้องสมุด 3 ห้อง เริ่มห้องไหนก่อนก็ได้ · ทั้งหมดราว 1.5 ชั่วโมง · เหมาะกับเด็ก 7–12 ปี</p>
- <div class="stamps">${['st1','st2','st3','m'].map((k,i)=>`<div class="stamp ${S.letters[k]?'on':''}">${S.letters[k]?'OECM'[i]:'?'}</div>`).join('')}</div>
+ <div class="stamps">${['st1','st2','st3','m'].map((k,i)=>`<div class="stamp ${S.letters[k]?'on':''}">${S.letters[k]?'OECM'[i]:''}</div>`).join('')}</div>
  <p class="tip">ตามหาตัวอักษรลับห้องละ 1 ตัว ครบ 4 ตัวจะได้คำลับ · ตราจริงยังประทับในพาสปอร์ตโดยพี่ประจำห้อง</p></section>`;
  if(three()&&!S.letters.m)h+=`<section class="card cert"><h2>ภารกิจสุดท้าย: คำลับ</h2><p>ได้ตัวอักษรครบ 3 ห้องแล้ว ตัวอักษรตัวสุดท้ายอยู่กับพี่ประจำห้อง 3 ยื่นพาสปอร์ตให้พี่ตรวจ แล้วให้ลูกแตะตัวอักษรที่ได้รับ</p><div id="mpad"></div></section>`;
  if(S.letters.m)h+=`<section class="card cert"><p class="lbl" style="margin:0">คำลับคือ</p><div class="word">${'OECM'.split('').map(l=>`<span>${l}</span>`).join('')}</div><p>OECM คือพื้นที่ที่ไม่ได้เป็นอุทยาน แต่ดูแลธรรมชาติได้ดีจนเป็นบ้านที่ปลอดภัยของสัตว์และพืช เหมือนบึง สวน และทุ่งที่หนูเพิ่งเดินสำรวจมา</p><p class="tip" style="color:#3a3000">สำหรับพ่อแม่: OECM ย่อมาจาก Other Effective area-based Conservation Measures</p><h2>นักสืบแว่นขยาย<br><span id="cn"></span></h2><p>นำพาสปอร์ตไปรับรางวัลที่มินิซู แล้วคืนปากกาและแว่นขยายที่จุดรับอุปกรณ์หน้าไร่</p></section>`;
- h+=st.map(({x,c,f})=>`<section class="card mis ${f?'complete':''}"><div class="badge">${x.code}<br>${S.letters[x.id]?x.stamp:'?'}</div><h3>${x.name}</h3><p class="loc" style="margin:0">${x.ep} · ${c}/${x.stops.length} จุด</p><div class="meter"><i style="width:${c/x.stops.length*100}%"></i></div>
+ h+=st.map(({x,c,f})=>`<section class="card mis ${f?'complete':''}"><div class="badge">${x.code}${S.letters[x.id]?'<br>'+x.stamp:''}</div><h3>${x.name}</h3><p class="loc" style="margin:0">${x.ep} · ${c}/${x.stops.length} จุด</p><div class="meter"><i style="width:${c/x.stops.length*100}%"></i></div>
  <button class="btn ${c&&!f?'solid':''}" type="button" data-go="${x.id}">${f?'ทบทวนภารกิจ':c?'ทำต่อจากจุดที่ '+(c+1):'เริ่มภารกิจ '+x.code}</button></section>`).join('');
  h+=`<section class="card dark"><h3>ของในมือนักสืบ</h3><div class="kit"><div><b>Magic Pen</b>แตะธงก่อน แล้วแตะป้าย</div><div><b>พาสปอร์ต</b>วาดหรือเขียนคำตอบ</div><div><b>แว่นขยาย</b>ส่องของจิ๋ว</div></div>
  <p><b>บทบาทของพ่อแม่:</b> อ่านคำถามให้ฟังและชวนสังเกต แต่ให้ลูกหาคำตอบ เขียน และวาดเอง</p>
@@ -366,7 +366,7 @@ function setTrail(st,M1){const OX=M1.ox;
  L=[near(M1.entry[0]+OX,M1.entry[1])];st.stops.forEach(o=>{const p=M1.pins[o.code];L.push(p?near(p[0]+OX,p[1]):L[L.length-1])});L.push(near(M1.end[0]+OX,M1.end[1]))}
 function renderSt(st){const n=st.stops.length,nx=nextSt(st.id);
  let h=`<button class="back" type="button" id="back">← ภารกิจทั้งหมด</button>
- <section class="card dark" data-s="0"><h2>${st.code} ${st.name}</h2><p class="loc">${st.ep} · ${n} จุด · ตัวอักษรลับ ${S.letters[st.id]?st.stamp:'?'}</p><p>${st.sum}</p><p class="tip">ไถลงทีละจุด กด “เสร็จจุดนี้” แล้วหน้าจะพาไปจุดถัดไปเอง</p></section>`;
+ <section class="card dark" data-s="0"><h2>${st.code} ${st.name}</h2><p class="loc">${st.ep} · ${n} จุด${S.letters[st.id]?' · ตัวอักษรลับ '+st.stamp:''}</p><p>${st.sum}</p><p class="tip">ไถลงทีละจุด กด “เสร็จจุดนี้” แล้วหน้าจะพาไปจุดถัดไปเอง</p></section>`;
  h+=st.stops.map((o,i)=>`<section class="card${o.special?' special':''}" data-s="${i+1}"><h3><span class="n">${i+1}</span>${o.t}</h3><p class="loc">${o.loc}</p>${o.img?`<figure class="sign${o.cut?' cut':''}"><a href="${o.img}" target="_blank" rel="noopener"><img src="${o.img}" alt="ภาพบนป้าย: ${o.t}" loading="lazy" decoding="async" width="${o.iw||720}" height="${o.ih||540}"></a><figcaption>แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>`:''}${o.sec?`<details class="secret"><summary>ความลับในภาพ: ${o.sec.q}</summary><p>${o.sec.a}</p></details>`:''}<p><span class="lbl">ภารกิจของลูก:</span> ${o.m}</p>${talk(o)}${o.look?`<p><span class="lbl">ให้ลูกมองหา:</span> ${o.look}</p>`:''}${o.safe?`<p class="safe"><span class="lbl">ระวัง:</span> ${o.safe}</p>`:''}${o.tip?`<p class="tip">${o.tip}</p>`:''}${o.hunt?'<div id="huntslot"></div>':''}<button class="btn ok" type="button">เสร็จจุดนี้</button></section>`).join('');
  const lastP=st.stops.length+1;
  if(st.id=='st3'||!nx)h+=`<section class="card green" data-s="${lastP}" id="fin"></section>`;
@@ -426,7 +426,7 @@ route_();
 </script>
 <script>
 /* auto-update: if a newer version is deployed, reload once past the browser cache */
-{const BUILD='202612090752';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+{const BUILD='202612090759';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>
