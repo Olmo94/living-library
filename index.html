@@ -34,6 +34,11 @@ button,input{font:inherit}
 .prog{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 12px;font-size:14px;white-space:nowrap}
 .prog b{color:var(--sun)}
 .fig{position:relative;flex:1;overflow:hidden}
+.bigbtn{position:absolute;z-index:2;top:8px;right:10px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(8,40,48,.85);color:#fff;font-weight:700;cursor:pointer}
+.bigbtn:focus-visible{outline:3px solid var(--sun)}
+body.big .mapbox{position:fixed;inset:0;height:100svh;z-index:20}
+body.big .list{visibility:hidden}
+.pill{cursor:pointer}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .here{position:absolute;left:12px;bottom:10px;right:12px;display:flex;gap:8px;pointer-events:none}
 .here span{background:rgba(8,40,48,.85);color:#fff;border-radius:10px;padding:5px 10px;font-size:14px;max-width:80%}
@@ -48,7 +53,7 @@ svg text{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;font-f
     <h1>The Living Library<small id="sub">ไกด์ผู้ปกครอง</small></h1>
     <div class="prog" id="prog" hidden></div>
   </div>
-  <div class="fig" id="fig">
+  <div class="fig" id="fig"><button type="button" id="bigbtn" class="bigbtn" hidden>ดูแผนที่ทั้งห้อง</button>
     <svg id="map" viewBox="0 150 900 550" preserveAspectRatio="xMidYMid slice" aria-label="แผนที่เส้นทาง The Living Library: บ่อหงส์ ชิมชา สวนดอกไม้ และสวนสัตว์">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water2)"/><stop offset="1" stop-color="var(--grass)"/></linearGradient>
@@ -103,16 +108,16 @@ svg text{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;font-f
         <rect x="562" y="754" width="412" height="532" rx="18" fill="url(#rows)" stroke="#5d8f4f" stroke-width="3"/>
       </g>
       <g transform="translate(13000 0)" aria-hidden="true">
-        <rect x="40" y="200" width="2440" height="1440" rx="40" fill="light-dark(#e3ecd3,#1b3226)"/>
+        <rect x="40" y="200" width="1240" height="1440" rx="40" fill="light-dark(#e3ecd3,#1b3226)"/>
         <path d="M60 443 Q640 300 1215 272" fill="none" stroke="#8a9086" stroke-width="16" stroke-linecap="round"/>
-        <path d="M640 1520 V1600 H1300 C1360 1600 1360 1330 1400 1330 H2420 C2470 1330 2470 673 2410 673" fill="none" stroke="#d9c29a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
         <rect x="128" y="503" width="99" height="428" rx="14" fill="#e9dcb8" stroke="#b39b62" stroke-width="4"/>
         <rect x="550" y="467" width="457" height="1050" rx="40" fill="#e9dcb8" stroke="#b39b62" stroke-width="4"/>
         <g fill="#cbb98c" stroke="#9c8a5e" stroke-width="3"><rect x="805" y="486" width="28" height="40" rx="5"/><rect x="630" y="608" width="139" height="148" rx="6"/><rect x="627" y="820" width="19" height="66" rx="5"/><rect x="712" y="815" width="26" height="58" rx="5"/><rect x="652" y="894" width="70" height="44" rx="5"/><rect x="624" y="1050" width="65" height="52" rx="5"/><rect x="730" y="1050" width="28" height="80" rx="5"/><rect x="734" y="1173" width="37" height="62" rx="5"/></g>
         <rect x="1023" y="327" width="233" height="1253" rx="6" fill="#b8afa5" stroke="#6b665f" stroke-width="3" stroke-dasharray="10 8"/>
-        <g font-size="32" fill="#6b4f2a" text-anchor="middle"><text x="178" y="485">คอกวาตูซี</text><text x="778" y="450">คอกยีราฟและม้าลาย</text><text x="1140" y="960" fill="#3d3a36">สวนสัตว์</text><text x="1865" y="321">เขาวงกตวาตูซี</text><text x="1891" y="1437">เนินหัวใจ</text></g>
-        <rect x="1395" y="345" width="940" height="940" fill="#efe3c4"/>
-        <path d="M1395 345 L2335 345 L2335 810 M2335 980 L2335 1285 L1970 1285 M1815 1285 L1395 1285 L1395 345 M1630 345 L1630 530 M1970 460 L2098 460 L2098 580 M2150 460 L2330 460 M1685 810 L1685 580 L2225 580 M1395 810 L1685 810 M2038 870 L2038 695 L2225 695 M2150 985 L2150 810 L2335 810 M1920 1045 L1920 870 L2038 870 M1970 985 L2225 985 M1920 1045 L2330 1045 M1395 1105 L1990 1105 M1685 1225 L1685 1160 L2225 1160 M2038 1160 L2038 1285" fill="none" stroke="#5d8f4f" stroke-width="16" stroke-linecap="square"/>
+        <g font-size="32" fill="#6b4f2a" text-anchor="middle"><text x="178" y="485">คอกวาตูซี</text><text x="778" y="450">คอกยีราฟและม้าลาย</text><text x="1140" y="960" fill="#3d3a36">สวนสัตว์</text><text x="4015" y="321">เขาวงกตวาตูซี</text><text x="4041" y="1437">เนินหัวใจ</text></g>
+        <rect x="3455" y="235" width="1200" height="1200" rx="40" fill="light-dark(#e3ecd3,#1b3226)"/>
+        <rect x="3545" y="345" width="940" height="940" fill="#efe3c4"/>
+        <path d="M3545 345 L4485 345 L4485 810 M4485 980 L4485 1285 L4120 1285 M3965 1285 L3545 1285 L3545 345 M3780 345 L3780 530 M4120 460 L4248 460 L4248 580 M4300 460 L4480 460 M3835 810 L3835 580 L4375 580 M3545 810 L3835 810 M4188 870 L4188 695 L4375 695 M4300 985 L4300 810 L4485 810 M4070 1045 L4070 870 L4188 870 M4120 985 L4375 985 M4070 1045 L4480 1045 M3545 1105 L4140 1105 M3835 1225 L3835 1160 L4375 1160 M4188 1160 L4188 1285" fill="none" stroke="#5d8f4f" stroke-width="16" stroke-linecap="square"/>
       </g>
       <path id="route" fill="none" stroke="var(--path)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
       <path id="walked" fill="none" stroke="var(--sun)" stroke-width="8" stroke-linecap="round"/>
@@ -309,7 +314,7 @@ const M1={ox:5000,entry:[537,1544],end:[320,320],
  pins:{'001':[370,1594],'002':[648,1267],'003':[715,959],'004':[155,997],'005':[865,703],'006':[181,1430],'007':[750,505],'008':[644,304],'009':[303,531]}};
 const MAPS={st1:Object.assign(M1,{box:[40,200,1200,1720],ps:1,ts:2.6,rw:14,dash:'4 28',ww:20}),
  st2:{ox:9000,maxh:680,box:[50,190,1000,1170],ps:.7,ts:1.7,rw:9,dash:'3 18',ww:13,pins:{'024':[266,296],'027':[104,386],'011':[124,510],'026':[648,392],'025':[498,448],'023':[498,636],'022':[612,652],'021':[708,642],'020':[778,508],'019':[834,564],'018':[974,478],'017':[962,536],'030':[248,800],'028':[402,800],'029':[284,882],'012':[384,954],'010':[330,1124],'015':[696,794],'016':[836,792],'014':[614,916],'013':[614,1132]}},
- st3:{ox:13000,maxh:700,box:[40,200,2440,1440],ps:.8,ts:2.2,rw:10,dash:'3 20',ww:14,pins:{'041':[935,395],'040':[935,511],'039':[748,563],'034':[285,555],'033':[285,637],'032':[298,740],'035':[285,827],'036':[285,906],'031':[647,787],'037':[937,786],'038':[778,898],'042':[937,1075],'043':[662,1132],'044':[831,1185],'045':[831,1306],'046':[831,1439],'052':[1512,416],'051':[2247,404],'050':[2247,764],'053':[1966,813],'048':[2240,900],'049':[2038,930],'055':[1558,1222],'054':[2183,1222],'047':[2400,673],'056':[1891,1357]}}};
+ st3:{ox:13000,maxh:700,box:[40,200,1240,1440],box2:[3455, 235, 1200, 1200],split:'047',ps:.8,ts:2.2,rw:10,dash:'3 20',ww:14,pins:{'041':[935,395],'040':[935,511],'039':[748,563],'034':[285,555],'033':[285,637],'032':[298,740],'035':[285,827],'036':[285,906],'031':[647,787],'037':[937,786],'038':[778,898],'042':[937,1075],'043':[662,1132],'044':[831,1185],'045':[831,1306],'046':[831,1439],'052':[3662,416],'051':[4397,404],'050':[4397,764],'053':[4116,813],'048':[4390,900],'049':[4188,930],'055':[3708,1222],'054':[4333,1222],'047':[4550,673],'056':[4041,1357]}}};
 const svg=document.getElementById('map'),route=document.getElementById('route'),walked=document.getElementById('walked'),tok=document.getElementById('tok'),fig=document.getElementById('fig'),here=document.getElementById('here'),list=document.getElementById('list'),pins=document.getElementById('pins'),hubpins=document.getElementById('hubpins'),sub=document.getElementById('sub'),prog=document.getElementById('prog');
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 const add=(g,tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e};
@@ -326,11 +331,11 @@ ST.forEach((st,k)=>{const g=add(hubpins,'g',{transform:`translate(${HUB[k][0]} $
  g.innerHTML=`<circle r="40" fill="var(--lake)" stroke="#fff" stroke-width="6"/><text y="10" text-anchor="middle" font-size="28" fill="#fff" stroke="none">${st.code}</text>`;
  g.addEventListener('click',()=>go(st.id));g.addEventListener('keydown',e=>{if(e.key=='Enter')go(st.id)})});
 
-let view='hub',cur=0,target=0,camX=450,camY=425,BOX=null,TS=1,raf=0,L=[0],TOT=1,cards=[],hubT=0;
+let view='hub',cur=0,target=0,camX=450,camY=425,BOX=null,BOX1=null,BOX2=null,SPLIT=0,BIG=false,TS=1,raf=0,L=[0],TOT=1,cards=[],hubT=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setPath(P){const seg=i=>{const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];return `C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`};
+function setPath(P,brk){const seg=i=>{const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];return `C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`};
  let d=`M${P[0][0]} ${P[0][1]}`;L=[0];const tmp=add(svg,'path',{});
- for(let i=0;i<P.length-1;i++){d+=seg(i);tmp.setAttribute('d',d);L.push(tmp.getTotalLength())}
+ for(let i=0;i<P.length-1;i++){d+=(brk&&brk(i+1))?`M${P[i+1][0]} ${P[i+1][1]}`:seg(i);tmp.setAttribute('d',d);L.push(tmp.getTotalLength())}
  tmp.remove();route.setAttribute('d',d);walked.setAttribute('d',d);TOT=Math.max(L[L.length-1],1);walked.style.strokeDasharray=TOT}
 
 function talk(o){return o.pk?`<div class="talk"><div class="pk"><small>นักสืบแว่นขยาย</small>${o.pk}</div></div>`:''}
@@ -385,9 +390,9 @@ function renderSt(st){const n=st.stops.length,nx=nextSt(st.id);
   if(S.done[st.id].includes(k)){const nc=cards[cards.indexOf(c)+1];if(nc)nc.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}})});
  pins.innerHTML='';
  const MC=MAPS[st.map];
- if(MC.trail)setTrail(st,MC);else{const P=st.stops.map(o=>{const p=MC.pins[o.code]||[0,0];return [MC.ox+p[0],p[1]]});setPath([P[0],...P,P[P.length-1]])}
+ if(MC.trail)setTrail(st,MC);else{const P=st.stops.map(o=>{const p=MC.pins[o.code]||[0,0];return [MC.ox+p[0],p[1]]});const sp=MC.split?st.stops.findIndex(o=>o.code==MC.split)+1:0;setPath([P[0],...P,P[P.length-1]],sp?(k=>k==sp):null)}
  st.stops.forEach((o,i)=>{const p=MC.pins[o.code];if(!p)return;const base=`translate(${MC.ox+p[0]} ${p[1]}) scale(${MC.ps})`;const g=add(pins,'g',{transform:base,class:'pill'});g.dataset.i=i+1;g.dataset.base=base;const col=o.special?'#7e22ce':'#0f5c6e',w=96+[...o.pin].filter(ch=>!/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/.test(ch)).length*27;g.innerHTML=`<rect x="${-w/2}" y="-40" width="${w}" height="80" rx="40" fill="#fff" stroke="${col}" stroke-width="6"/><circle cx="${-w/2+40}" r="32" fill="${col}"/><text x="${-w/2+40}" y="13" text-anchor="middle" font-size="36" fill="#fff" stroke="none">${i+1}</text><text x="${-w/2+84}" y="13" font-size="36" fill="${col}" stroke="none">${o.pin}</text>`});
- BOX=[MC.ox+MC.box[0],MC.box[1],MC.box[2],MC.box[3],MC.maxh||0];TS=MC.ts;route.setAttribute('stroke-width',MC.rw);route.setAttribute('stroke-dasharray',MC.dash);walked.setAttribute('stroke-width',MC.ww);
+ BOX=[MC.ox+MC.box[0],MC.box[1],MC.box[2],MC.box[3],MC.maxh||0];BOX1=BOX;BOX2=MC.box2?[MC.ox+MC.box2[0],MC.box2[1],MC.box2[2],MC.box2[3],MC.maxh||0]:null;SPLIT=MC.split?st.stops.findIndex(o=>o.code==MC.split)+1:0;TS=MC.ts;route.setAttribute('stroke-width',MC.rw);route.setAttribute('stroke-dasharray',MC.dash);walked.setAttribute('stroke-width',MC.ww);
  hubpins.style.display='none';tok.style.display='';renderHunt(st);paintSt(st)}
 
 function paintSt(st){const n=st.stops.length,c=cnt(st),f=full(st),nx=nextSt(st.id);
@@ -405,10 +410,11 @@ function measure(){if(view=='hub'||!cards.length)return;const st=ST.find(x=>x.id
  let i=0;for(let k=0;k<cards.length;k++){if(cards[k].getBoundingClientRect().top<=y)i=k}
  const a=cards[i],b=cards[i+1];let f=0;if(b){const ta=a.getBoundingClientRect().top,tb=b.getBoundingClientRect().top;f=Math.min(1,Math.max(0,(y-ta)/(tb-ta||1)))}
  const si=+a.dataset.s,sj=b?+b.dataset.s:si;target=L[si]+(L[sj]-L[si])*f;const lab=f>.5&&b?sj:si;
+ if(BOX2){const nb=(SPLIT&&lab>=SPLIT)?BOX2:BOX1;if(nb!==BOX){BOX=nb;const q=walked.getPointAtLength(Math.max(0,Math.min(TOT,target))),c=cam(BOX,q.x,q.y);cur=target;camX=c[0];camY=c[1]}}
  here.innerHTML='';here.append('ตอนนี้: ');const bb=document.createElement('b');bb.textContent=lab==0?st.code+' จุดเริ่ม':lab>st.stops.length?(st.id=='st3'?'จบภารกิจ':'ไปต่อ'):lab+'. '+st.stops[lab-1].t;here.append(bb);
  pins.querySelectorAll('g').forEach(g=>{const on=+g.dataset.i==lab;if(g.classList.contains('pill')){g.firstChild.setAttribute('fill',on?'#f2b705':g.dataset.d?'#d9f2da':'#fff');g.setAttribute('transform',g.dataset.base+(on?' scale(1.25)':''));if(on&&g!==pins.lastChild)pins.appendChild(g)}else g.firstChild.setAttribute('fill',on?'var(--sun)':g.dataset.d?'var(--leaf)':'var(--lake)')});
  if(!raf)raf=requestAnimationFrame(tick)}
-function cam(box,px,py){const a=fig.clientWidth/Math.max(fig.clientHeight,1);let w=box[2],h=w/a;if(h>box[3]){h=box[3];w=h*a}if(box[4]&&h>box[4]){h=box[4];w=h*a}
+function cam(box,px,py){const a=fig.clientWidth/Math.max(fig.clientHeight,1);let w=box[2],h=w/a;if(BIG&&view!='hub'){if(box[2]/box[3]>a){w=box[2];h=w/a}else{h=box[3];w=h*a}}else if(h>box[3]){h=box[3];w=h*a}if(box[4]&&!BIG&&h>box[4]){h=box[4];w=h*a}
  const cl=(v,lo,len,sz)=>sz>=len?lo+len/2:Math.max(lo+sz/2,Math.min(lo+len-sz/2,v));return [cl(px,box[0],box[2],w),cl(py,box[1],box[3],h),w,h]}
 function setVB(cx,cy,w,h){svg.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`)}
 const tourP=document.getElementById('tour'),trk=document.getElementById('trk');let tourL=0;
@@ -416,17 +422,21 @@ function moveTractor(t){if(!tourL)tourL=tourP.getTotalLength();const T=42000,ph=
 function tick(t){raf=0;
  if(view=='hub'){moveTractor(t||0);const c0=cam(PARK,0,0),w=c0[2];const x=reduce?w/2:w/2+(W0-w)*(.5-.5*Math.cos((t||0)/9000));const c=cam(PARK,x,0);setVB(c[0],c[1],c[2],c[3]);if(!reduce)raf=requestAnimationFrame(tick);return}
  cur+=reduce?target-cur:(target-cur)*.18;const pt=walked.getPointAtLength(Math.max(0,Math.min(TOT,cur)));tok.setAttribute('transform',`translate(${pt.x} ${pt.y}) scale(${TS})`);walked.style.strokeDashoffset=TOT-cur;
- const c=cam(BOX,pt.x,pt.y);camX+=reduce?c[0]-camX:(c[0]-camX)*.15;camY+=reduce?c[1]-camY:(c[1]-camY)*.15;setVB(camX,camY,c[2],c[3]);
+ const c=BIG?cam(BOX,BOX[0]+BOX[2]/2,BOX[1]+BOX[3]/2):cam(BOX,pt.x,pt.y);camX+=reduce?c[0]-camX:(c[0]-camX)*.15;camY+=reduce?c[1]-camY:(c[1]-camY)*.15;setVB(camX,camY,c[2],c[3]);
  if(Math.abs(target-cur)>.5||Math.abs(c[0]-camX)>.5||Math.abs(c[1]-camY)>.5)raf=requestAnimationFrame(tick)}
 
 function go(id){if(location.hash.slice(1)==id)route_();else location.hash=id}
-function route_(){cancelAnimationFrame(raf);raf=0;const h=location.hash.slice(1);const st=ST.find(x=>x.id==h);
+function route_(){cancelAnimationFrame(raf);raf=0;if(BIG){BIG=false;document.body.classList.remove('big')}bigbtn.hidden=!ST.some(x=>x.id==location.hash.slice(1))||!S.name;const h=location.hash.slice(1);const st=ST.find(x=>x.id==h);
  if(!S.name){view='hub';cards=[];renderGate();pins.innerHTML='';hubpins.style.display='';tok.style.display='none';route.removeAttribute('d');walked.removeAttribute('d');here.textContent='ลงชื่อเล่นก่อนเริ่มภารกิจ';raf=requestAnimationFrame(tick);return}
  if(!st){view='hub';cards=[];BOX=PARK;TS=1;renderHub();scrollTo(0,0);raf=requestAnimationFrame(tick);return}
  view=st.id;renderSt(st);
  const first=st.stops.findIndex((_,i)=>!S.done[st.id].includes(i+1));const c=cnt(st);
  if(c&&first>0){cards[first+1].scrollIntoView({block:'start'})}else scrollTo(0,0);
  measure();cur=target;{const pt=walked.getPointAtLength(Math.max(0,cur)),c=cam(BOX,pt.x,pt.y);camX=c[0];camY=c[1]}measure()}
+const bigbtn=document.getElementById('bigbtn');
+function setBig(v){BIG=v;document.body.classList.toggle('big',v);bigbtn.textContent=v?'ย่อแผนที่':'ดูแผนที่ทั้งห้อง';const c=cam(BOX||PARK,camX,camY);if(v){const b=BOX;setVB(b[0]+b[2]/2,b[1]+b[3]/2,c[2],c[3]);camX=b[0]+b[2]/2;camY=b[1]+b[3]/2}else{measure();cur=target}if(!raf)raf=requestAnimationFrame(tick)}
+bigbtn.addEventListener('click',()=>setBig(!BIG));
+pins.addEventListener('click',e=>{const g=e.target.closest('.pill');if(!g)return;const k=+g.dataset.i;if(BIG)setBig(false);const c=cards.find(x=>+x.dataset.s==k);if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 addEventListener('hashchange',route_);
 addEventListener('scroll',measure,{passive:true});
 const ro=new ResizeObserver(()=>{measure();if(!raf)raf=requestAnimationFrame(tick)});ro.observe(fig);
@@ -435,7 +445,7 @@ route_();
 </script>
 <script>
 /* auto-update: if a newer version is deployed, reload once past the browser cache */
-{const BUILD='202612090900';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+{const BUILD='202612090902';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>
