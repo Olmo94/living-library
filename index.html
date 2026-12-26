@@ -312,6 +312,10 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.done)S={name:r
 const FB={th:'https://docs.google.com/forms/d/1MWdx3B1GCkx_jkOBNaRXKSRLV5sqw-m3PI1JN9rqeYQ/viewform',en:'https://docs.google.com/forms/d/16ORSAqRFupKie00-ipxrKSjkHEj43yi-jeci9kIw33Q/viewform'};
 const fbHTML=`<section class="card fb"><h3>${tr('fbH')}</h3><p>${tr('fbP')}</p><div class="fbrow">${LANG=='th'?`<a class="btn solid" href="${FB.th}" target="_blank" rel="noopener">${tr('fbTh')}</a><a class="btn" href="${FB.en}" target="_blank" rel="noopener" lang="en">${tr('fbEn')}</a>`:`<a class="btn solid" href="${FB.en}" target="_blank" rel="noopener">${tr('fbEn')}</a><a class="btn" href="${FB.th}" target="_blank" rel="noopener">${tr('fbTh')}</a>`}</div></section>`;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* anonymous visit count -> project Google Sheet (date, language, random phone id; never the nickname) */
+const LOG_URL='';
+function logEv(ev){if(!LOG_URL||!/github\.io$/.test(location.hostname))return;try{let d=localStorage.getItem('ll-did'),n=0;if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('ll-did',d);n=1}fetch(LOG_URL+'?e='+ev+'&l='+LANG+'&n='+n+'&d='+d,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}}
+try{if(!sessionStorage.getItem('ll-open')){sessionStorage.setItem('ll-open','1');logEv('open')}}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=st=>st.stops.filter((_,i)=>S.done[st.id].includes(i+1)).length;
 const full=st=>cnt(st)==st.stops.length;
@@ -362,7 +366,7 @@ function renderGate(){list.innerHTML=`<section class="card dark"><h2>${tr('welH'
  <form id="gate"><label for="nick">${tr('nickL')}</label><input type="text" id="nick" maxlength="20" autocomplete="nickname" placeholder="${tr('nickPh')}" required>
  <button class="btn solid" type="submit">${tr('startBtn')}</button></form>
  <p class="tip">${tr('gateTip')}</p></section>`;
- document.getElementById('gate').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('nick').value.trim();if(!v)return;S.name=v;save();route_()})}
+ document.getElementById('gate').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('nick').value.trim();if(!v)return;S.name=v;save();try{if(!localStorage.getItem('ll-st')){localStorage.setItem('ll-st','1');logEv('start')}}catch(e){}route_()})}
 
 function renderHub(){const st=ST.map(x=>({x,c:cnt(x),f:full(x)}));const got=['st1','st2','st3','m'].filter(k=>S.letters[k]).length;
  let h=`<section class="card dark"><h2></h2><p class="loc">${tr('hubLoc')}</p>
