@@ -313,7 +313,7 @@ const FB={th:'https://docs.google.com/forms/d/1MWdx3B1GCkx_jkOBNaRXKSRLV5sqw-m3P
 const fbHTML=`<section class="card fb"><h3>${tr('fbH')}</h3><p>${tr('fbP')}</p><div class="fbrow">${LANG=='th'?`<a class="btn solid" href="${FB.th}" target="_blank" rel="noopener">${tr('fbTh')}</a><a class="btn" href="${FB.en}" target="_blank" rel="noopener" lang="en">${tr('fbEn')}</a>`:`<a class="btn solid" href="${FB.en}" target="_blank" rel="noopener">${tr('fbEn')}</a><a class="btn" href="${FB.th}" target="_blank" rel="noopener">${tr('fbTh')}</a>`}</div></section>`;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* anonymous visit count -> project Google Sheet (date, language, random phone id; never the nickname) */
-const LOG_URL='';
+const LOG_URL='https://script.google.com/macros/s/AKfycbxsgjQN30SApZAYg4NcaugzHIDrLjSMS_KlomRXFv3Qvai2Fb5sQRqv8K1mTdSQMxk/exec';
 function logEv(ev){if(!LOG_URL||!/github\.io$/.test(location.hostname))return;try{let d=localStorage.getItem('ll-did'),n=0;if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('ll-did',d);n=1}fetch(LOG_URL+'?e='+ev+'&l='+LANG+'&n='+n+'&d='+d,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}}
 try{if(!sessionStorage.getItem('ll-open')){sessionStorage.setItem('ll-open','1');logEv('open')}}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -466,7 +466,7 @@ route_();
 </script>
 <script>
 /* auto-update: if a newer version is deployed, reload once past the browser cache */
-{const BUILD='202612261430';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+{const BUILD='202612261435';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>
