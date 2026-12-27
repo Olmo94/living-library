@@ -60,7 +60,7 @@ body.land .wrap{display:none}
 .glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--deep)}
 .glass::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 22px rgba(5,28,32,.55)}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.world>img{opacity:0;transition:opacity 1s ease;filter:blur(3px) brightness(.94)}
+.world>img{opacity:0;transition:opacity 1s ease;}
 .world>img.on{opacity:1}
 .pal{position:absolute;transform:translate(-50%,-50%) scale(.86);opacity:0;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .pal.on{opacity:1;transform:translate(-50%,-50%)}
@@ -111,6 +111,8 @@ body.land .wrap{display:none}
 .care figure img{display:block;width:min(100%,320px);height:auto;margin:0 auto 18px}
 .lfoot{background:var(--deep);color:#fff;padding:24px max(16px,5vw);font-size:14px;text-align:center}
 .lfoot p{margin:0 auto;max-width:60em}
+.lfoot .cred{margin-top:12px;opacity:.85}
+.lfoot .cred a{color:inherit;display:inline-block;padding:3px 0}
 @media(max-width:760px){.rooms,.vow ul,.care>div{grid-template-columns:minmax(0,1fr)}.rooms{gap:36px}.vow li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 16px;align-items:center}.vow svg{width:72px;height:72px;grid-row:span 2;margin:0}.vow h3{align-self:end}.vow p{align-self:start}}
 @media(min-width:900px){.title h1{font-size:clamp(46px,4.6vw,70px)}.title p{font-size:20px}.dock{padding-bottom:clamp(24px,4.5vh,48px);max-width:none;gap:14px}.dock>*{max-width:620px}.chain button,.chain i{width:60px;height:60px}.chain li:not(.on) button::before{line-height:56px}.say{font-size:19px;min-height:1.5em}.fade{background:radial-gradient(ellipse 75% 105% at 0% 100%,color-mix(in srgb,var(--deep) 94%,transparent),color-mix(in srgb,var(--deep) 78%,transparent) 42%,transparent 100%)}}
 </style>
@@ -132,7 +134,7 @@ body.land .wrap{display:none}
 <section class="lsec"><div><h2 data-t="lRoomH"></h2><p class="lead" data-t="lRoomP"></p><div class="rooms" id="rooms"></div></div></section>
 <section class="lsec vow"><div><h2 data-t="lVowH"></h2><p class="lead" data-t="lVowP"></p><ul id="vows"></ul></div></section>
 <section class="lsec care"><div><div><h2 data-t="lCareH"></h2><dl id="cares"></dl></div><figure><img src="img/land/namsingh-passport.webp" alt="" width="480" height="625" loading="lazy" decoding="async"><button class="again" type="button" id="again" data-t="startBtn"></button></figure></div></section>
-<footer class="lfoot"><p data-t="note"></p></footer>
+<footer class="lfoot"><p data-t="note"></p><p class="cred"><span data-t="lCred"></span> <a href="https://commons.wikimedia.org/wiki/File:Mute_swan_(cygnus_olor).JPG" target="_blank" rel="noopener">Charles J. Sharp</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, <span data-t="lCredM"></span>), <a href="https://commons.wikimedia.org/wiki/File:Viet_vang_2015-08-07_(Unsplash).jpg" target="_blank" rel="noopener">Viet Vang (CC0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Zebra_in_grass_(8595236073).jpg" target="_blank" rel="noopener">flowcomm</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, <span data-t="lCredM"></span>), <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_a_Giraffe_(Unsplash).jpg" target="_blank" rel="noopener">Anthony Melone (CC0)</a>, Wikimedia Commons</p></footer>
 </div>
 <script>try{if(JSON.parse(localStorage.getItem('ll-v1')||'{}').name)document.body.classList.remove('land')}catch(e){}</script>
 <style>
@@ -343,17 +345,17 @@ const UI={"th": {"sub": "ไกด์ผู้ปกครอง", "fbH": "ช�
 const tr=(k,...a)=>{let s=(UI[LANG]&&UI[LANG][k]!=null)?UI[LANG][k]:UI.th[k];a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 /* landing strings */
 Object.assign(UI.th,{lPlace:'สิงห์ปาร์ค เชียงราย',lH1a:'ห้องสมุดนี้ไม่มีหนังสือ',lH1b:'มีแต่ชีวิต',lSub:'ภารกิจนักสืบแว่นขยาย สำหรับเด็ก 4–12 ปี',lPriv:'ชื่อเล่นจำไว้ในโทรศัพท์เครื่องนี้เท่านั้น',
-lHow:'ลากแว่นขยายไปหาเพื่อนที่ซ่อนอยู่ <b>4 ตัว</b>',lBee:'<b>ผึ้ง</b> พาเกสรไปส่ง ดอกไม้จึงติดเมล็ดได้',lLiz:'<b>กิ้งก่า</b> กินแมลง ช่วยให้ทุ่งสมดุล',lSnail:'<b>หอยทาก</b> เก็บกวาดซากใบไม้ คืนอาหารให้ดิน',lFire:'<b>หิ่งห้อย</b> อยู่ได้ในที่ชื้นที่ไม่มีสารเคมี',lLeft:'เหลืออีก {0} ตัว',lAll:'<b>ครบแล้ว! ทุกตัวเชื่อมถึงกัน</b> ถ้าหายไปหนึ่งตัว ทั้งทุ่งก็เปลี่ยน',lSpot:'ส่องตรงนี้ จุดที่ {0}',
+lHow:'ลากแว่นขยายไปหาเพื่อนที่ซ่อนอยู่ <b>4 ตัว</b>',lBee:'<b>ผึ้ง</b> พาเกสรไปส่ง ดอกไม้จึงติดเมล็ดได้',lLiz:'<b>กิ้งก่า</b> กินแมลง ช่วยให้ทุ่งสมดุล',lSnail:'<b>หอยทาก</b> เก็บกวาดซากใบไม้ คืนอาหารให้ดิน',lFire:'<b>หิ่งห้อย</b> อยู่ได้ในที่ชื้นที่ไม่มีสารเคมี',lLeft:'เหลืออีก {0} ตัว',lAll:'<b>ครบแล้ว! ทุกตัวเชื่อมถึงกัน</b> ถ้าหายไปหนึ่งตัว ทั้งทุ่งก็เปลี่ยน',lSpot:'ส่องตรงนี้ จุดที่ {0}',lCred:'ภาพถ่าย:',lCredM:'กลับด้านและครอปภาพ',
 lRoomH:'สามห้องที่ส่งต่อชีวิตให้กัน',lRoomP:'แต่ละห้องอยู่คนละมุมของไร่ แต่เป็นเรื่องเดียวกัน เริ่มห้องไหนก่อนก็ได้',lG1:'บึงให้น้ำและความชื้นกับผืนดิน',lG2:'ดอกไม้และใบไม้เป็นอาหารของสัตว์',lG3:'มูลสัตว์กลับไปเป็นปุ๋ยให้ดิน',
 lVowH:'คำสัญญาของนักสืบ',lVowP:'พูดพร้อมกันก่อนออกเดินทาง',lV1:'เดินเบา',lV1p:'สัตว์จะได้ไม่ตกใจหนี',lV2:'ดูได้ แต่ไม่จับ',lV2p:'เพราะเป็นบ้านของเขา ไม่ใช่ของเรา',lV3:'เก็บแค่ความทรงจำ',lV3p:'ไม่เด็ดดอกไม้ ไม่ทิ้งขยะ',
 lCareH:'สำหรับพ่อแม่และคุณครู',lC1:'ราว 1.5 ชั่วโมง ครบ 3 ห้อง',lC1p:'เหนื่อยก็พักได้ ความคืบหน้ายังอยู่ สแกนใหม่แล้วเล่นต่อ',lC2:'ลูกถือปากกา พ่อแม่ถือมือถือ',lC2p:'หน้านี้มีแผนที่ คำถามชวนคุย และภารกิจของทุกจุด',lC3:'ยืม ใช้ แล้วคืน',lC3p:'ปากกาและแว่นขยายส่งต่อให้นักสืบคนถัดไป ส่วนพาสปอร์ตเก็บกลับบ้านได้',lC4:'เรื่องเล่าจากธรรมชาติจริงของที่นี่',lC4p:'สิงห์ปาร์คสำรวจความหลากหลายทางชีวภาพร่วมกับมหาวิทยาลัยราชภัฏเชียงรายมาตั้งแต่ปี 2563'});
 Object.assign(UI.en,{lPlace:'Singha Park Chiang Rai',lH1a:'A library with no books,',lH1b:'only living things',lSub:'Magnifier Detective missions for ages 4–12 and their families',lPriv:'The nickname is saved only on this phone',
-lHow:'Drag the magnifier to find <b>4 hidden friends</b>',lBee:'<b>The bee</b> carries pollen so flowers can make seeds',lLiz:'<b>The lizard</b> eats insects and keeps the field in balance',lSnail:'<b>The snail</b> clears dead leaves and feeds the soil',lFire:'<b>The firefly</b> needs damp places free of chemicals',lLeft:'{0} to go',lAll:'<b>All found! They are all connected.</b> Lose one, and the whole field changes',lSpot:'Look here, spot {0}',
+lHow:'Drag the magnifier to find <b>4 hidden friends</b>',lBee:'<b>The bee</b> carries pollen so flowers can make seeds',lLiz:'<b>The lizard</b> eats insects and keeps the field in balance',lSnail:'<b>The snail</b> clears dead leaves and feeds the soil',lFire:'<b>The firefly</b> needs damp places free of chemicals',lLeft:'{0} to go',lAll:'<b>All found! They are all connected.</b> Lose one, and the whole field changes',lSpot:'Look here, spot {0}',lCred:'Photos:',lCredM:'mirrored and cropped',
 lRoomH:'Three rooms that keep each other alive',lRoomP:'Each room is in a different corner of the farm, but they tell one story. Start with any of them.',lG1:'The pond gives water and moisture to the land',lG2:'Flowers and leaves feed the animals',lG3:'Animal dung goes back to feed the soil',
 lVowH:"The detective's promise",lVowP:'Say it together before you set off',lV1:'Walk softly',lV1p:"So the animals aren't scared away",lV2:"Look, don't touch",lV2p:'This is their home, not ours',lV3:'Take only memories',lV3p:'Pick no flowers, leave no litter',
 lCareH:'For parents and teachers',lC1:'About 1.5 hours for all 3 rooms',lC1p:'Tired? Take a break. Progress is kept, so scan again to continue.',lC2:'Your child holds the pen, you hold the phone',lC2p:'This page has the map, questions to talk about and the mission at every stop.',lC3:'Borrow, use, return',lC3p:'Pens and magnifiers go on to the next detective. The passport is yours to keep.',lC4:"Stories from this park's own nature",lC4p:'Singha Park has surveyed its biodiversity with Chiang Rai Rajabhat University since 2020.'});
 Object.assign(UI.zh,{lPlace:'清莱胜狮公园',lH1a:'这座图书馆没有书，',lH1b:'只有生命',lSub:'放大镜侦探任务，适合4–12岁儿童和家庭',lPriv:'昵称只保存在这部手机上',
-lHow:'拖动放大镜，找出 <b>4 位藏起来的朋友</b>',lBee:'<b>蜜蜂</b>传播花粉，花朵才能结出种子',lLiz:'<b>蜥蜴</b>吃昆虫，让花田保持平衡',lSnail:'<b>蜗牛</b>清理枯叶，把养分还给土壤',lFire:'<b>萤火虫</b>需要潮湿、没有化学药剂的地方',lLeft:'还剩 {0} 位',lAll:'<b>全找到了！它们彼此相连。</b>少了一个，整片花田都会改变',lSpot:'看这里，第 {0} 处',
+lHow:'拖动放大镜，找出 <b>4 位藏起来的朋友</b>',lBee:'<b>蜜蜂</b>传播花粉，花朵才能结出种子',lLiz:'<b>蜥蜴</b>吃昆虫，让花田保持平衡',lSnail:'<b>蜗牛</b>清理枯叶，把养分还给土壤',lFire:'<b>萤火虫</b>需要潮湿、没有化学药剂的地方',lLeft:'还剩 {0} 位',lAll:'<b>全找到了！它们彼此相连。</b>少了一个，整片花田都会改变',lSpot:'看这里，第 {0} 处',lCred:'照片：',lCredM:'已镜像并裁剪',
 lRoomH:'三个房间，生命相连',lRoomP:'每个房间在农场的不同角落，却讲述同一个故事。从哪一间开始都可以。',lG1:'池塘为土地带来水分',lG2:'花朵和树叶是动物的食物',lG3:'动物粪便回到土壤，成为肥料',
 lVowH:'侦探的约定',lVowP:'出发前一起说一遍',lV1:'轻轻走',lV1p:'不要吓跑小动物',lV2:'只看不碰',lV2p:'这里是它们的家，不是我们的家',lV3:'只带走回忆',lV3p:'不摘花，不乱扔垃圾',
 lCareH:'给家长和老师',lC1:'三个房间约1.5小时',lC1p:'累了就休息，进度会保留，再次扫码即可继续。',lC2:'孩子拿笔，家长拿手机',lC2p:'本页有地图、聊天问题和每个站点的任务。',lC3:'借用，使用，归还',lC3p:'点读笔和放大镜会传给下一位侦探，护照可以带回家。',lC4:'来自这里真实自然的故事',lC4p:'胜狮公园自2020年起与清莱皇家大学共同开展生物多样性调查。'});
@@ -504,28 +506,28 @@ land.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
 document.getElementById('nick').placeholder=tr('nickPh');
 /* one real photo per friend. f = focus point in the photo, p = where the friend hides in the free area: [narrow, wide] */
 const FR=[
- {id:'lFire',img:'img/st2/021.webp',ar:1.278,ph:'swans',f:[[.24,.42],[.6,.5]],p:[[.6,.62],[.66,.4]],tone:'brightness(.97) saturate(.92)'},
- {id:'lBee',img:'img/st2/026.webp',ar:1.07,ph:'salvia',f:[[.6,.45],[.6,.5]],p:[[.5,.56],[.7,.36]],tone:'brightness(1.04) sepia(.12)'},
- {id:'lSnail',img:'img/st2/028.webp',ar:.837,ph:'zebras',f:[[.55,.6],[.5,.7]],p:[[.76,.6],[.6,.76]],tone:'brightness(.98) saturate(.88)'},
- {id:'lLiz',img:'img/st2/029.webp',ar:1.43,ph:'giraffe',f:[[.75,.42],[.6,.4]],p:[[.21,.7],[.59,.64]],tone:'brightness(1.02) saturate(.92)'}];
-const found=new Set(),SZ={swans:[1920,1080],salvia:[1920,1080],zebras:[1920,1080],giraffe:[1600,1082]},fade=document.getElementById('fade'),dock=document.getElementById('dock'),chain=document.getElementById('chain');
-let scn=0,LW=1,LH=1,LT=0,FH=1,PH=1,LD=150,lx=0,ly=0,wide=0,moved=false,flyR=0,nextT=0;const ZOOM=1.35;
+ {id:'lFire',img:'img/st2/021.webp',ar:1.278,ph:'swan',z:1.12,f:[[.6,.42],[.6,.46]],p:[[.27,.32],[.56,.26]],tone:'brightness(.97) saturate(.92)'},
+ {id:'lBee',img:'img/st2/026.webp',ar:1.07,ph:'flower',z:1,f:[[.47,.42],[.6,.4]],p:[[.74,.4],[.62,.42]],tone:'brightness(1.04) sepia(.12)'},
+ {id:'lSnail',img:'img/st2/028.webp',ar:.837,ph:'zebra',z:1,f:[[.72,.48],[.6,.5]],p:[[.84,.78],[.86,.74]],tone:'brightness(.98) saturate(.88)'},
+ {id:'lLiz',img:'img/st2/029.webp',ar:1.43,ph:'giraffe-face',z:1.32,f:[[.53,.45],[.5,.45]],p:[[.2,.76],[.9,.74]],tone:'brightness(1.02) saturate(.92)'}];
+const found=new Set(),fade=document.getElementById('fade'),dock=document.getElementById('dock'),chain=document.getElementById('chain');
+let scn=0,LW=1,LH=1,LT=0,FH=1,PH=1,LD=150,lx=0,ly=0,wide=0,moved=false,flyR=0,nextT=0;const ZOOM=2.4;
 const mkImg=src=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';if(src)i.src=src;return i};
 FR.forEach((f,i)=>{const s=document.createElement('div');s.className='shot';f.bg=mkImg();s.append(f.bg);f.shot=s;stage.insertBefore(s,fade);f.big=mkImg();world.append(f.big);
  const b=document.createElement('button');b.type='button';b.className='spot';b.setAttribute('aria-label',tr('lSpot',i+1));b.addEventListener('click',e=>{e.stopPropagation();fly(f)});f.spot=b;stage.insertBefore(b,lens)});
 FR.forEach(f=>{f.pal=document.createElement('div');f.pal.className='pal';const im=mkImg(f.img);im.style.filter=f.tone+' drop-shadow(0 6px 7px rgba(5,28,32,.4))';f.pal.append(im);world.append(f.pal)});
 {const li=document.createElement('li');li.className='on';const c=document.createElement('i');c.append(mkImg('img/land/namsingh-write.webp'));li.append(c);chain.append(li)}
 FR.forEach((f,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('lSpot',i+1));b.append(mkImg(f.img));b.addEventListener('click',()=>{goScene(i);if(found.has(f))say.innerHTML='<span>'+tr(f.id)+'</span>'});li.append(b);chain.append(li);f.li=li});
-const load=f=>{if(!f.bg.getAttribute('src'))f.bg.src=f.big.src='img/land/'+f.ph+'.webp'};
+const load=f=>{if(!f.bg.getAttribute('src')){const u='img/land/'+f.ph;f.bg.src=f.big.src=u+'.webp';const h=new Image();h.onload=()=>{f.big.src=h.src};h.src=u+'-hi.webp'}};
 const at=f=>[f.p[wide][0]*LW,LT+f.p[wide][1]*FH];
 function goScene(i){clearTimeout(nextT);scn=i;load(FR[i]);FR.forEach((f,k)=>{const o=k==i;f.shot.classList.toggle('on',o);f.big.classList.toggle('on',o);f.pal.classList.toggle('on',o);f.spot.classList.toggle('now',o);f.li.classList.toggle('now',o)});if(FR[i+1])setTimeout(()=>load(FR[i+1]),reduce?0:900)}
 function putLens(x,y){lx=Math.max(0,Math.min(LW,x));ly=Math.max(0,Math.min(LH,y));lens.style.transform=`translate(${lx-LD/2}px,${ly-LD/2}px)`;world.style.transform=`translate(${LD/2-lx*ZOOM}px,${LD/2-ly*ZOOM}px) scale(${ZOOM})`;
  const f=FR[scn];if(moved&&!found.has(f)){const [a,b]=at(f);if(Math.hypot(a-lx,b-ly)<LD*.34)hit(f)}}
 function lay(){LW=stage.clientWidth;LH=stage.clientHeight;if(!LW||!LH)return;const fx=lx/(lay.w||LW),fy=ly/(lay.h||LH);lay.w=LW;lay.h=LH;wide=LW>=900?1:0;const top=dock.offsetTop;LT=wide?0:64;FH=wide?LH:Math.max(160,top-LT);PH=wide?LH:Math.min(LH,top+190);fade.style.height=wide?'100%':(LH-top+90)+'px';
  LD=Math.round(wide?Math.min(250,LH*.3):Math.max(132,Math.min(220,LW*.4,FH*.46)));lens.style.setProperty('--d',LD+'px');world.style.width=LW+'px';world.style.height=LH+'px';
- FR.forEach(f=>{const [iw,ih]=SZ[f.ph],s=Math.max(LW/iw,PH/ih),cx=wide?LW*.62:LW*.5,cy=wide?LH*.46:LT+FH*.5,[u,v]=f.f[wide],X=Math.min(0,Math.max(LW-iw*s,cx-u*iw*s)),Y=Math.min(0,Math.max(PH-ih*s,cy-v*ih*s));
+ FR.forEach(f=>{const iw=1920,ih=1280,s=Math.max(LW/iw,PH/ih)*(wide?f.z:1),cx=wide?LW*.62:LW*.5,cy=wide?LH*.46:LT+FH*.5,[u,v]=f.f[wide],X=Math.min(0,Math.max(LW-iw*s,cx-u*iw*s)),Y=Math.min(0,Math.max(PH-ih*s,cy-v*ih*s));
   f.shot.style.height=PH+'px';[f.bg,f.big].forEach(e=>{e.style.left=X+'px';e.style.top=Y+'px';e.style.width=iw*s+'px';e.style.height=ih*s+'px'});
-  const [x,y]=at(f);f.pal.style.left=f.spot.style.left=x+'px';f.pal.style.top=f.spot.style.top=y+'px';f.pal.style.width=LD*.6*Math.min(1,f.ar<1?1:1/f.ar*1.12)/1+'px'});
+  const [x,y]=at(f);f.pal.style.left=f.spot.style.left=x+'px';f.pal.style.top=f.spot.style.top=y+'px';f.pal.style.width=LD*.78/ZOOM*Math.min(1,f.ar<1?1:1/f.ar*1.12)/1+'px'});
  if(!moved){const [x,y]=at(FR[0]);putLens(x+LD*.1,y+LD*.04)}else putLens(fx*LW,fy*LH)}
 function hit(f){found.add(f);f.spot.classList.add('on');f.li.classList.add('on');const left=FR.length-found.size;say.innerHTML='<span>'+(left?tr(f.id)+' · '+tr('lLeft',left):tr(f.id))+'</span>';clearTimeout(nextT);
  nextT=setTimeout(()=>{if(left)goScene(FR.findIndex(g=>!found.has(g)));else{chain.classList.add('all');say.innerHTML='<span>'+tr('lAll')+'</span>'}},2600)}
@@ -656,7 +658,7 @@ route_();
 </script>
 <script>
 /* auto-update: if a newer version is deployed, reload once past the browser cache */
-{const BUILD='202612270110';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
+{const BUILD='202612271145';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!t||t===BUILD)return;const k='ll-upd-'+t;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>
